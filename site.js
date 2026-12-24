@@ -34,8 +34,8 @@ if(page==='index'){
  window.handleFavourSubmit=function(e){e.preventDefault();var f=e.target,i=f.querySelectorAll('input');
   send(e,{name:i[0].value.trim(),phone:i[1].value.trim(),event_date:i[2].value||null,note:f.querySelector('textarea').value.trim()||null,items:[{name:'Wedding favours ('+f.querySelector('select').value+')',qty:null}],total:0})}}
 if(page==='product'){
- window.handleOrderSubmit=function(e){e.preventDefault();var v=function(id){return ($('#'+id).value||'').trim()},op=[selectedLustre,v('fabric')];if(hasMonogram)op.push('Initials: '+(monogramText||'-'));
-  send(e,{name:v('client-name'),phone:v('client-phone'),address:v('client-address'),note:[v('fabric'),v('gift-note')].filter(Boolean).join(' | ')||null,items:[{name:'The Aurelia Pearl Frame',qty:currentQty,options:op.join(', ')}],total:(basePrice+(hasMonogram?monogramPrice:0))*currentQty})}}
+ window.handleOrderSubmit=function(e){e.preventDefault();var v=function(id){return ($('#'+id).value||'').trim()},op=[selectedLustre,v('fabric')];if(hasCard)op.push('Gift note card: '+(v('card-message')||'(message to confirm)'));
+  send(e,{name:v('client-name'),phone:v('client-phone'),address:v('client-address'),note:[v('fabric'),v('gift-note')].filter(Boolean).join(' | ')||null,items:[{name:'The Aurelia Pearl Frame',qty:currentQty,options:op.join(', ')}],total:basePrice*currentQty})}}
 if(page==='tracking'||page==='order-confirmation'){
  var ST=['Order Submitted','Under Review','Confirmed','Payment Received','Ready to Dispatch','Dispatched','Delivered'],IDX={under_review:1,confirmed:2,paid:3,ready:4,dispatched:5,delivered:6};
  function draw(o){var i=IDX[o.status]||0,can=o.status==='cancelled';
@@ -46,7 +46,7 @@ if(page==='tracking'||page==='order-confirmation'){
   +(can?'<p class="mt-3 font-medium text-[#7a3454]">This order was cancelled. Message us if you have questions.</p>':'')
   +'<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mt-5">'+steps+'</div>'
   +'<ul class="mt-5">'+items+'</ul>'+(o.total?'<p class="mt-3 text-right"><b>Total: '+money(o.total)+'</b></p>':'<p class="mt-3 text-sm">We will tell you the price on WhatsApp.</p>')
-  +'<div class="mt-4 text-sm bg-[#f7e8ed] rounded-lg p-4">'+(o.delivery_date?'<p>Delivery date: <b>'+esc(o.delivery_date)+'</b></p>':'<p>We will confirm your delivery date on WhatsApp.</p>')+(o.courier?'<p>Courier: '+esc(o.courier)+(o.awb?' · Tracking number: <b>'+esc(o.awb)+'</b>':'')+'</p>':'')+'<p>Delivery: 7–20 days in India · 15–25 days worldwide.</p></div>'
+  +'<div class="mt-4 text-sm bg-[#f7e8ed] rounded-lg p-4">'+(o.delivery_date?'<p>Delivery date: <b>'+esc(o.delivery_date)+'</b></p>':'<p>We will confirm your delivery date on WhatsApp.</p>')+(o.courier?'<p>Courier: '+esc(o.courier)+(o.awb?' · Tracking number: <b>'+esc(o.awb)+'</b>':'')+'</p>':'')+'<p>Delivery: 7–20 days in India.</p></div>'
   +'<a class="inline-block mt-5 bg-[#9b496c] hover:bg-[#7a3454] text-white px-6 py-3 rounded" href="https://wa.me/'+C.wa+'?text='+encodeURIComponent(msg)+'">Message us on WhatsApp</a></div>'}
  async function look(ref,phone){var r=$('#t-result');r.innerHTML='<p>Looking...</p>';
   try{var x=await fetch(C.url+'/rest/v1/rpc/track_order',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({p_ref:ref,p_phone:phone})}),j=await x.json();
