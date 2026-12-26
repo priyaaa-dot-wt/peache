@@ -35,11 +35,12 @@ var g=$('[data-shop]');if(g){var cards=$$('.card',g),ps=$('#price'),so=$('#sort'
  ps.onchange=so.onchange=run;run()}
 /* product page */
 var pf=$('#pform');if(pf){var p=byId(pf.dataset.id),qv=1,mono=$('#mono'),mi=$('#minit');
- function pr(){var u=p.price+(mono&&mono.checked?P.monoPrice:0);$('#pbtn').textContent='Add to bag · '+inr(u*qv);return u}
+ function pr(){var f=$('input[name=finish]:checked'),u=p.price+(mono&&mono.checked?P.monoPrice:0)+(f&&f.dataset.delta?+f.dataset.delta:0);$('#pbtn').textContent='Add to bag · '+inr(u*qv);var pp=$('#pprice');if(pp)pp.textContent=inr(u);return u}
+ $$('input[name=finish]').forEach(function(r){r.onchange=pr});
  $$('[data-pq]').forEach(function(b){b.onclick=function(){qv=Math.max(1,qv+ +b.dataset.pq);$('#qv').textContent=qv;pr()}});
  if(mono)mono.onchange=function(){mi.parentNode.style.display=mono.checked?'':'none';pr()};
  pf.onsubmit=function(e){e.preventDefault();var f=$('input[name=finish]:checked');add({id:p.id,price:pr(),qty:qv,finish:f?f.value:'',mono:mono&&mono.checked?mi.value.toUpperCase().slice(0,3):'',note:$('#pnote').value.trim()})};
- $$('[data-img]').forEach(function(b){b.onclick=function(){$('#mainimg').src=b.dataset.img;$$('[data-img]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});pr()}
+ $$('[data-img]').forEach(function(b){b.onclick=function(){$('#mainimg').src=b.dataset.img;if(b.dataset.alt)$('#mainimg').alt=b.dataset.alt;$$('[data-img]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});pr()}
 /* request order */
 var rf=$('#rform');if(rf){var sm=$('#rsum');
  if(!cart.length)sm.innerHTML='<p>Your bag is empty. <a class="lnk" href="shop.html">Shop all bags</a></p>';
