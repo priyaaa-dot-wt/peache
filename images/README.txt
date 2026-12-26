@@ -1,29 +1,15 @@
-Save each photo in the images folder with exactly this name (lowercase .jpg, portrait 4:5 works best):
+Product photos live in this folder. Current original products:
 
-aurelia-handle.jpg
-aurelia-lining.jpg
-aurelia-on-model.jpg
-aurelia-pearl-frame.jpg
-aurelia-pearl-tote.jpg
-bulk-wedding-favours.jpg
-celestia-minaudiere.jpg
-clara-pearl-bucket.jpg
-crystal-edit.jpg
-elowen-guest-keepsake.jpg
-fabric-swatch.jpg
-home-banner.jpg
-instagram-1.jpg
-instagram-2.jpg
-instagram-3.jpg
-instagram-4.jpg
-instagram-5.jpg
-lumina-prism-baguette.jpg
-our-story.jpg
-paloma-ivory-pouch.jpg
-pearl-edit.jpg
-rosette-guest-envelope.jpg
-seraphina-crystal-clutch.jpg
-special-bags.jpg
-vivienne-baroque-satchel.jpg
-wedding-edit.jpg
-wedding-favours.jpg
+merlot-front.webp    Merlot, front view with gold PEACHE plaque (main product image)
+merlot-angle.webp    Merlot, angled view
+merlot-pedestal.webp Merlot on a blush pedestal (homepage hero)
+onyx-front.jpg       Onyx, front view (main product image)
+onyx-angle.jpg       Onyx, angled view
+onyx-top-chain.jpg   Onyx, top view with detachable gold chain
+onyx-open-flap.jpg   Onyx, open view showing magnetic snap closures
+ivy-front.jpg        Ivy, front view (main product image)
+ivy-angle-right.jpg  Ivy, angled view showing slim side depth
+ivy-angle-left.jpg   Ivy, side angle showing slim profile
+
+Add each new original bag's photos here with clear lowercase names, e.g. <bag-name>-front.webp.
+holder.svg is the fallback placeholder shown when an image file is missing.

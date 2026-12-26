@@ -6,15 +6,15 @@ $('#site-menu-btn').onclick=function(){var m=$('#mobile-nav');m.classList.toggle
 $('#site-search-input').onkeydown=function(e){if(e.key==='Enter')location.href='shop.html?s='+encodeURIComponent(this.value)};
 var bag=$('#cart-drawer-trigger');
 if(typeof openCartDrawer==='function'){bag.onclick=function(e){e.preventDefault();openCartDrawer()};if(location.hash==='#bag')openCartDrawer()}
-if(page==='shop'){var cards=[].slice.call(d.querySelectorAll('article')),keys={pearl:'pearl edit',crystal:'crystal edit',wedding:'wedding favour'},n=0,cnt={all:cards.length,pearl:0,crystal:0,wedding:0};
+if(page==='shop'){var cards=[].slice.call(d.querySelectorAll('article')),keys={pearl:'pearl edit',crystal:'crystal edit',wedding:'wedding favour',beaded:'beaded edit'},n=0,cnt={all:cards.length,pearl:0,crystal:0,wedding:0,beaded:0};
 cards.forEach(function(a){var t=a.textContent.toLowerCase();for(var k in keys)if(t.indexOf(keys[k])>-1)cnt[k]++;
 var ok=(c==='all'||t.indexOf(keys[c])>-1)&&(!s||t.indexOf(s)>-1);a.style.display=ok?'':'none';if(ok)n++});
-var h=$('h1');h.textContent=s?'Results for "'+q.get('s')+'"':({pearl:'The Pearl Edit',crystal:'The Crystal Edit',wedding:'The Wedding Favour Edit'}[c]||'All Bags');
+var h=$('h1');h.textContent=s?'Results for "'+q.get('s')+'"':({pearl:'The Pearl Edit',crystal:'The Crystal Edit',wedding:'The Wedding Favour Edit',beaded:'The Beaded Edit'}[c]||'All Bags');
 d.querySelectorAll('p').forEach(function(p){if(/^\s*Showing/.test(p.textContent))p.innerHTML='Showing <b>'+n+'</b> of <b>'+cnt.all+'</b> bags'});
-var pills=[].slice.call(d.querySelectorAll('section button')).filter(function(b){return /All Pieces|Pearl Edit|Crystal Edit|Wedding Favour Edit/.test(b.textContent)&&b.querySelector('span:last-child')});
-var on=pills[0]&&pills[0].className,off=pills[1]&&pills[1].className,ks=['all','pearl','crystal','wedding'];
+var pills=[].slice.call(d.querySelectorAll('section button')).filter(function(b){return /All Pieces|Pearl Edit|Crystal Edit|Wedding Favour Edit|Beaded Edit/.test(b.textContent)&&b.querySelector('span:last-child')});
+var on=pills[0]&&pills[0].className,off=pills[1]&&pills[1].className,ks=['all','pearl','crystal','wedding','beaded'];
 pills.forEach(function(b,i){b.className=(ks[i]===c&&!s)?on:off;b.querySelector('span:last-child').textContent='('+cnt[ks[i]]+')';b.onclick=function(){location.href=i?'shop.html?c='+ks[i]:'shop.html'}});
-if(!n){var g=cards[0]&&cards[0].parentNode;if(g)g.insertAdjacentHTML('beforebegin','<p class="mb-6">No bags found. Try another word.</p>')}}
+var label=s?'Search results':({pearl:'The Pearl Edit',crystal:'The Crystal Edit',wedding:'The Wedding Favour Edit',beaded:'The Beaded Edit'}[c]||'All Bags');d.querySelectorAll('span').forEach(function(el){if(/^\s*Edit:/.test(el.textContent)&&el.childNodes.length)el.childNodes[0].textContent=' Edit: '+label+' '});var crumb=d.querySelector('nav[aria-label="Breadcrumb"] span:last-of-type');if(crumb)crumb.textContent=label;var sortSel=d.getElementById('sort-select');function priceOf(a){var m=a.textContent.replace(/,/g,'').match(/₹(\d+)/);return m?+m[1]:0}cards.forEach(function(a,i){a.dataset.origOrder=i});if(sortSel)sortSel.onchange=function(){var v=sortSel.value,sorted=cards.slice();if(v==='price-asc')sorted.sort(function(a,b){return priceOf(a)-priceOf(b)});else if(v==='price-desc')sorted.sort(function(a,b){return priceOf(b)-priceOf(a)});else sorted.sort(function(a,b){return a.dataset.origOrder-b.dataset.origOrder});sorted.forEach(function(a,i){a.style.order=i})};if(!n){var g=cards[0]&&cards[0].parentNode;if(g)g.insertAdjacentHTML('beforebegin','<p class="mb-6">No bags found. Try another word.</p>')}}
 })();
 (function(){var C=window.PEACHE,d=document,$=function(x){return d.querySelector(x)},page=d.body.dataset.page,q=new URLSearchParams(location.search);
 var money=function(n){return '₹'+Number(n).toLocaleString('en-IN')};
@@ -33,9 +33,6 @@ if(page==='index'){
   send(e,{name:i[0].value.trim(),phone:i[1].value.trim(),address:$('#m-city').value.trim(),note:[fb,$('#m-custom').value.trim()].filter(Boolean).join(' | '),items:items,total:total||0})};
  window.handleFavourSubmit=function(e){e.preventDefault();var f=e.target,i=f.querySelectorAll('input');
   send(e,{name:i[0].value.trim(),phone:i[1].value.trim(),event_date:i[2].value||null,note:f.querySelector('textarea').value.trim()||null,items:[{name:'Wedding favours ('+f.querySelector('select').value+')',qty:null}],total:0})}}
-if(page==='product'){
- window.handleOrderSubmit=function(e){e.preventDefault();var v=function(id){return ($('#'+id).value||'').trim()},op=[selectedLustre,v('fabric')];if(hasCard)op.push('Gift note card: '+(v('card-message')||'(message to confirm)'));
-  send(e,{name:v('client-name'),phone:v('client-phone'),address:v('client-address'),note:[v('fabric'),v('gift-note')].filter(Boolean).join(' | ')||null,items:[{name:'The Aurelia Pearl Frame',qty:currentQty,options:op.join(', ')}],total:basePrice*currentQty})}}
 if(page==='tracking'||page==='order-confirmation'){
  var ST=['Order Submitted','Under Review','Confirmed','Payment Received','Ready to Dispatch','Dispatched','Delivered'],IDX={under_review:1,confirmed:2,paid:3,ready:4,dispatched:5,delivered:6};
  function draw(o){var i=IDX[o.status]||0,can=o.status==='cancelled';
