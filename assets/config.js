@@ -27,7 +27,7 @@ window.PEACHE={
    "name": "Ivy",
    "edit": "The Crystal Edit",
    "price": 4999,
-   "img": "images/ivy-front.jpg",
+   "img": "images/ivy-angle-right.jpg",
    "blurb": "Scarlet crystals, caught in an arch.",
    "tag": "New"
   }
