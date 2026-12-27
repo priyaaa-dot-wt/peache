@@ -11,7 +11,6 @@ ivy-front.jpg        Ivy, front view (main product image)
 ivy-angle-right.jpg  Ivy, angled view showing slim side depth
 ivy-angle-left.jpg   Ivy, side angle showing slim profile
 selene-enhanced.jpg  Selene, front view (main product image)
-selene-front.jpg     Selene, front view
 selene-front-detail.jpg Selene, front detail view
 selene-side-detail.jpg  Selene, side detail view showing slim depth
 selene-handle-detail.jpg Selene, golden crystal handle detail view
