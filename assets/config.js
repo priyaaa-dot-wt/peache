@@ -30,6 +30,15 @@ window.PEACHE={
    "img": "images/ivy-angle-right.jpg",
    "blurb": "Scarlet crystals, caught in an arch.",
    "tag": "New"
+  },
+  {
+   "id": "selene",
+   "name": "Selene",
+   "edit": "The Crystal Edit",
+   "price": 4599,
+   "img": "images/selene-enhanced.jpg",
+   "blurb": "Ruby light beneath a golden arch.",
+   "tag": "New"
   }
  ]
 };
