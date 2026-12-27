@@ -39,6 +39,15 @@ window.PEACHE={
    "img": "images/selene-enhanced.jpg",
    "blurb": "Ruby light beneath a golden arch.",
    "tag": "New"
+  },
+  {
+   "id": "viola",
+   "name": "Viola",
+   "edit": "The Crystal Edit",
+   "price": 4299,
+   "img": "images/viola-front-satin.jpg",
+   "blurb": "Amethyst crystals, finished in silver.",
+   "tag": "New"
   }
  ]
 };

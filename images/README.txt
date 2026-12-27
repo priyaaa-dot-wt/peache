@@ -14,6 +14,10 @@ selene-enhanced.jpg  Selene, front view (main product image)
 selene-front-detail.jpg Selene, front detail view
 selene-side-detail.jpg  Selene, side detail view showing slim depth
 selene-handle-detail.jpg Selene, golden crystal handle detail view
+viola-front-satin.jpg Viola, front view with plum satin (main product image)
+viola-front.jpg      Viola, front view
+viola-side-detail.jpg Viola, side detail view showing slim depth
+viola-angle.jpg      Viola, angled view
 
 Add each new original bag's photos here with clear lowercase names, e.g. <bag-name>-front.webp.
 holder.svg is the fallback placeholder shown when an image file is missing.
