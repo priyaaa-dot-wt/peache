@@ -68,10 +68,8 @@ $$('[data-hover-slides]').forEach(function(img){
  var slides=img.getAttribute('data-hover-slides').split('|'),i=0,timer=null,orig=img.getAttribute('src');
  slides.forEach(function(src){var p=new Image();p.src=src});
  function start(){if(timer||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  timer=setInterval(function(){i=(i+1)%slides.length;img.src=slides[i]},900)}
- function stop(){clearInterval(timer);timer=null;i=0;img.src=orig}
- var card=img.closest('.card')||img;
- card.addEventListener('mouseenter',start);card.addEventListener('mouseleave',stop);
- card.addEventListener('focusin',start);card.addEventListener('focusout',stop);
+  timer=setInterval(function(){i=(i+1)%slides.length;img.src=slides[i]},1400)}
+ function stop(){clearInterval(timer);timer=null}
+ start();document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
 });
 })();
