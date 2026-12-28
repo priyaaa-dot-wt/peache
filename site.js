@@ -53,4 +53,16 @@ if(page==='tracking'||page==='order-confirmation'){
  if(page==='order-confirmation'&&ref&&ph){$('#t-form').style.display='none';$('#t-title').textContent='We got your order request';$('#t-sub').innerHTML='Your order number is <b>'+esc(ref)+'</b>. Please keep it. We will message you on WhatsApp to confirm. You pay nothing until we confirm.'}
  $('#t-form').onsubmit=function(e){e.preventDefault();look($('#t-ref').value,$('#t-phone').value)};
  if(ref&&ph){$('#t-ref').value=ref;$('#t-phone').value=ph;look(ref,ph)}}
+
+/* hover colour slideshow (e.g. Crystal Cube amber -> pink -> yellow) */
+document.querySelectorAll('[data-hover-slides]').forEach(function(img){
+ var slides=img.getAttribute('data-hover-slides').split('|'),i=0,timer=null,orig=img.getAttribute('src');
+ slides.forEach(function(src){var p=new Image();p.src=src});
+ function start(){if(timer||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  timer=setInterval(function(){i=(i+1)%slides.length;img.src=slides[i]},900)}
+ function stop(){clearInterval(timer);timer=null;i=0;img.src=orig}
+ var card=img.closest('article')||img.closest('[data-category]')||img.closest('a')||img;
+ card.addEventListener('mouseenter',start);card.addEventListener('mouseleave',stop);
+ card.addEventListener('focusin',start);card.addEventListener('focusout',stop);
+});
 })();
