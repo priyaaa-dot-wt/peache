@@ -127,3 +127,6 @@ main h2::after{content:'';position:absolute;left:0;bottom:-8px;width:64px;height
 .ftr a{transition:transform .3s ease,color .3s ease;display:inline-block}
 .ftr a:hover{transform:translateX(3px)}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* product card names: no heading underline */
+.card h2::after{content:none!important;display:none!important}
