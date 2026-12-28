@@ -35,3 +35,5 @@ module.exports = async function (req, res) {
     return res.status(e.status || 500).json({ error: e.status ? e.message : "Something went wrong. Please try again." });
   }
 };
+
+// redeploy preview with linked env vars
