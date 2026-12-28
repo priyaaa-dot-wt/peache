@@ -62,4 +62,16 @@ var tf=$('#tform');if(tf)tf.onsubmit=function(e){e.preventDefault();var r=$('#tr
 var ff=$('#fform');if(ff)ff.onsubmit=function(e){e.preventDefault();var d={};new FormData(ff).forEach(function(v,k){d[k]=v});
  location.href=wa('Hi PEACHE, I would like wedding favours.\nName: '+d.name+'\nPhone: '+d.phone+'\nPieces: '+d.qty+'\nEvent date: '+(d.event||'-')+'\nDetails: '+(d.notes||'-'))};
 $$('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
+
+/* hover colour slideshow (e.g. Crystal Cube amber -> pink -> yellow) */
+$$('[data-hover-slides]').forEach(function(img){
+ var slides=img.getAttribute('data-hover-slides').split('|'),i=0,timer=null,orig=img.getAttribute('src');
+ slides.forEach(function(src){var p=new Image();p.src=src});
+ function start(){if(timer||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  timer=setInterval(function(){i=(i+1)%slides.length;img.src=slides[i]},900)}
+ function stop(){clearInterval(timer);timer=null;i=0;img.src=orig}
+ var card=img.closest('.card')||img;
+ card.addEventListener('mouseenter',start);card.addEventListener('mouseleave',stop);
+ card.addEventListener('focusin',start);card.addEventListener('focusout',stop);
+});
 })();
