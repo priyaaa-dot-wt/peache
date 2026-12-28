@@ -1,6 +1,6 @@
 /* PEACHE reel-style swipe showcase (SIP THEORY-inspired) + premium scroll polish.
-   Pearl/crystal dots only. Every card is Merlot's 3:2 ratio; narrower photos
-   get an extended blush/plum satin background so there are no side bars. */
+   Pearl/crystal dots only. Every slide is a true 3:2 photo like Merlot,
+   filling the card edge-to-edge with a redone blush/plum satin background. */
 .bag-showcase{position:relative;overflow:hidden;color:#FDF8F9;background:#4a1428;isolation:isolate;outline:none}
 .bag-showcase:focus-visible{box-shadow:inset 0 0 0 3px #E4BE80}
 .showcase-bg{position:absolute;inset:0;z-index:-2}
@@ -42,15 +42,6 @@
 .bag-slide-media a{display:block;position:relative;border-radius:18px;overflow:hidden;background:#F7E8ED;box-shadow:0 30px 60px rgba(0,0,0,.35);width:100%;aspect-ratio:3/2;margin:0 auto}
 @media(min-width:900px){.bag-slide-media a{width:min(100%,780px)}}
 .bag-slide-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none}
-/* Ivy/Selene/Viola/Solitaire photos are narrower than 3:2, so their background
-   is redone/extended to fill the card: the same photo, cover + soft blur,
-   under a blush wash with plum satin corners matched to the photo edges.
-   The original photo sits centred on top, whole bag visible, design
-   unchanged, its left/right edges feathered (within background margins
-   only) so there is no rectangle seam or empty side bar. */
-.bag-slide-extend{position:absolute;inset:-28px;background-size:cover;background-position:center;filter:blur(26px) saturate(1.05);transform:scale(1.06)}
-.bag-slide-media a.has-extend::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 85% at 16% 108%,rgba(110,42,72,.88) 0%,rgba(110,42,72,0) 62%),radial-gradient(55% 85% at 84% -8%,rgba(80,26,52,.85) 0%,rgba(80,26,52,0) 62%),linear-gradient(90deg,rgba(247,222,226,.82) 0%,rgba(247,222,226,.38) 24%,rgba(247,222,226,.38) 76%,rgba(247,222,226,.82) 100%)}
-.bag-slide-media a.has-extend img{position:absolute;top:50%;left:50%;width:auto;height:var(--fg-h,100%);max-width:none;object-fit:contain;transform:translate(-50%,-50%);z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--feather-l,7%),#000 calc(100% - var(--feather-r,7%)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--feather-l,7%),#000 calc(100% - var(--feather-r,7%)),transparent 100%)}
 .bag-slide.is-active .bag-slide-media{animation:showcaseBagIn .8s cubic-bezier(.16,1,.3,1) both}
 .bag-slide.is-active .bag-slide-copy>*{animation:showcaseCopyIn .7s cubic-bezier(.16,1,.3,1) both}
 .bag-slide.is-active .bag-slide-copy>*:nth-child(2){animation-delay:.08s}
