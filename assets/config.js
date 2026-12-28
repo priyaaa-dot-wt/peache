@@ -1,5 +1,7 @@
 /* Edit wa (WhatsApp number with country code, digits only, e.g. 919XXXXXXXXX) and ig (Instagram handle). */
 window.PEACHE={
+ "url": "https://tazklgtlufelqdnnbjoj.supabase.co",
+ "key": "sb_publishable_hKUbEbaejkWw6J4Dk2pafw_RVPpNhkP",
  "wa": "919994410224",
  "ig": "peache.in",
  "monoPrice": 1500,

@@ -47,12 +47,54 @@ var pf=$('#pform');if(pf){var p=byId(pf.dataset.id),qv=1,mono=$('#mono'),mi=$('#
  if(mono)mono.onchange=function(){mi.parentNode.style.display=mono.checked?'':'none';pr()};
  pf.onsubmit=function(e){e.preventDefault();var f=$('input[name=finish]:checked'),c=$('input[name=colour]:checked'),v=vimg();add({id:p.id,price:pr(),qty:qv,variant:c?'Colour: '+c.value:'',finish:f?f.value:'',mono:mono&&mono.checked?mi.value.toUpperCase().slice(0,3):'',note:$('#pnote').value.trim(),img:v?v.src:p.img})};
  $$('[data-img]').forEach(function(b){b.onclick=function(){var m=$('#mainimg');m.classList.add('swap');setTimeout(function(){m.src=b.dataset.img;m.onload=function(){m.classList.remove('swap')};setTimeout(function(){m.classList.remove('swap')},350)},160);if(b.dataset.alt)$('#mainimg').alt=b.dataset.alt;$$('[data-img]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});pr()}
-/* request order */
-var rf=$('#rform');if(rf){var sm=$('#rsum');
- if(!cart.length)sm.innerHTML='<p>Your bag is empty. <a class="lnk" href="shop.html">Shop all bags</a></p>';
- else sm.innerHTML=cart.map(function(i){return'<div class="row"><span>'+byId(i.id).name+' × '+i.qty+'<br><span class="muted">'+[i.variant,i.finish,i.mono?'Initials: '+i.mono:'',i.note].filter(Boolean).join(' · ')+'</span></span><b>'+inr(i.price*i.qty)+'</b></div>'}).join('')+'<div class="row t"><span>Total</span><span>'+inr(total())+'</span></div>';
- rf.onsubmit=function(e){e.preventDefault();if(!cart.length)return;var d=new FormData(rf),o={ref:'PCH-'+Date.now().toString(36).toUpperCase().slice(-6),date:new Date().toISOString(),items:cart,total:total()};
-  d.forEach(function(v,k){o[k]=v});var all=ld('peache_orders',[]);all.push(o);sv('peache_orders',all);cart=[];sv('peache_cart',cart);location.href='order-received.html?ref='+o.ref}}
+/* checkout: pay now (Razorpay) or request order (custom / bulk) */
+var rf=$('#rform');if(rf){var sm=$('#rsum'),payBtn=$('#paybtn'),reqBtn=$('#reqbtn'),payMsg=$('#paymsg');
+ if(!cart.length){sm.innerHTML='<p>Your bag is empty. <a class="lnk" href="shop.html">Shop all bags</a></p>';if(payBtn)payBtn.disabled=true;if(reqBtn)reqBtn.disabled=true}
+ else{sm.innerHTML=cart.map(function(i){return'<div class="row"><span>'+byId(i.id).name+' × '+i.qty+'<br><span class="muted">'+[i.variant,i.finish,i.mono?'Initials: '+i.mono:'',i.note].filter(Boolean).join(' · ')+'</span></span><b>'+inr(i.price*i.qty)+'</b></div>'}).join('')+'<div class="row t"><span>Total</span><span>'+inr(total())+'</span></div>';
+  if(payBtn)payBtn.textContent='Pay now · '+inr(total())}
+ function formData(){var d={};new FormData(rf).forEach(function(v,k){d[k]=String(v).trim()});return d}
+ function valid(){if(!cart.length)return false;if(!rf.reportValidity())return false;return true}
+ function itemsPayload(){return cart.map(function(i){return{id:i.id,qty:i.qty,finish:i.finish||'',variant:i.variant||''}})}
+ function setBusy(b,t){if(payBtn){payBtn.disabled=b;if(t)payBtn.textContent=t}if(reqBtn)reqBtn.disabled=b}
+ rf.onsubmit=async function(e){e.preventDefault();if(!valid())return;var d=formData();
+  if(typeof Razorpay==='undefined'){payMsg.textContent='Payment could not load. Please check your connection, or use Request order / WhatsApp.';return}
+  setBusy(true,'Starting payment…');payMsg.textContent='';
+  try{
+   var r=await fetch('/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:itemsPayload(),customer:d})});
+   var j=await r.json().catch(function(){return{}});
+   if(!r.ok)throw new Error(j.error||'Could not start payment.');
+   var rz=new Razorpay({key:j.keyId,amount:j.amount,currency:j.currency,order_id:j.orderId,
+    name:'PEACHE',description:'Handcrafted beaded handbags',theme:{color:'#9B496C'},
+    prefill:{name:d.name,contact:d.phone,email:d.email||''},
+    modal:{ondismiss:function(){setBusy(false,'Pay now · '+inr(total()));payMsg.textContent='Payment cancelled — your bag is saved. You can try again, or request the order instead.'}},
+    handler:async function(resp){setBusy(true,'Confirming payment…');
+     try{
+      var vr=await fetch('/api/verify-payment',{method:'POST',headers:{'Content-Type':'application/json'},
+       body:JSON.stringify({razorpay_order_id:resp.razorpay_order_id,razorpay_payment_id:resp.razorpay_payment_id,razorpay_signature:resp.razorpay_signature,
+        order:{name:d.name,phone:d.phone,email:d.email,address:d.address,event:d.event||null,notes:d.notes,items:itemsPayload()}})});
+      var vj=await vr.json().catch(function(){return{}});
+      if(!vr.ok||!vj.ok)throw new Error(vj.error||'Payment verification failed.');
+      cart=[];sv('peache_cart',cart);
+      location.href='order-confirmation.html?ref='+encodeURIComponent(vj.ref)+'&phone='+encodeURIComponent(d.phone)+'&paid=1';
+     }catch(x){setBusy(false,'Pay now · '+inr(total()));
+      payMsg.innerHTML='Your payment went through but we could not confirm it here. Please message us on <a class="lnk" href="'+wa('Hi PEACHE, I just paid online. Payment ID: '+resp.razorpay_payment_id)+'" target="_blank" rel="noopener">WhatsApp</a> with payment ID '+resp.razorpay_payment_id+' and we will confirm your order.'}}});
+   rz.on('payment.failed',function(){setBusy(false,'Pay now · '+inr(total()));payMsg.textContent='Payment failed — no money was taken. Please try again, or use Request order instead.'});
+   rz.open();
+  }catch(x){setBusy(false,'Pay now · '+inr(total()));payMsg.textContent=x.message||'Could not start payment. Please try again or message us on WhatsApp.'}};
+ if(reqBtn)reqBtn.onclick=async function(){if(!valid())return;var d=formData();
+  setBusy(true);payMsg.textContent='Sending your request…';
+  var ref='PCH-'+Date.now().toString(36).toUpperCase().slice(-6);
+  var o={ref:ref,name:d.name,phone:d.phone,email:d.email||null,address:d.address,event_date:d.event||null,
+   note:[d.notes,'Custom / bulk request via website'].filter(Boolean).join('\n'),
+   items:cart.map(function(i){return{name:byId(i.id).name,qty:i.qty,price:i.price,options:[i.variant,i.finish,i.mono?'Initials: '+i.mono:'',i.note].filter(Boolean).join(' · ')}}),
+   total:total()};
+  try{
+   var r=await fetch(P.url+'/rest/v1/orders',{method:'POST',headers:{apikey:P.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(o)});
+   if(!r.ok)throw new Error('save failed');
+  }catch(x){/* fall through to WhatsApp handoff below */}
+  var local={ref:ref,date:new Date().toISOString(),items:cart,total:total(),name:d.name,phone:d.phone,address:d.address,event:d.event,notes:d.notes};
+  var all=ld('peache_orders',[]);all.push(local);sv('peache_orders',all);cart=[];sv('peache_cart',cart);
+  location.href='order-received.html?ref='+ref}}
 function msg(o){return'Hi PEACHE, I would like to request an order.\nReference: '+o.ref+'\n\n'+o.items.map(function(i){return'• '+byId(i.id).name+' × '+i.qty+' ('+inr(i.price*i.qty)+')'+[i.variant,i.finish,i.mono?'initials '+i.mono:'',i.note].filter(Boolean).map(function(x){return'\n   '+x}).join('')}).join('\n')+'\n\nTotal: '+inr(o.total)+'\nName: '+o.name+'\nPhone: '+o.phone+'\nAddress: '+o.address+(o.event?'\nEvent date: '+o.event:'')+(o.notes?'\nNotes: '+o.notes:'')}
 var rc=$('#rcv');if(rc){var ref=new URLSearchParams(location.search).get('ref'),o=ld('peache_orders',[]).filter(function(x){return x.ref===ref})[0];
  if(o){$('#rref').textContent=o.ref;$('#rwa').href=wa(msg(o))}else rc.innerHTML='<p>We could not find this request on this device. <a class="lnk" href="shop.html">Shop all bags</a></p>'}
@@ -61,6 +103,21 @@ var tf=$('#tform');if(tf)tf.onsubmit=function(e){e.preventDefault();var r=$('#tr
 /* wedding favour form */
 var ff=$('#fform');if(ff)ff.onsubmit=function(e){e.preventDefault();var d={};new FormData(ff).forEach(function(v,k){d[k]=v});
  location.href=wa('Hi PEACHE, I would like wedding favours.\nName: '+d.name+'\nPhone: '+d.phone+'\nPieces: '+d.qty+'\nEvent date: '+(d.event||'-')+'\nDetails: '+(d.notes||'-'))};
+
+/* checkout copy (pay online / request custom) */
+(function(){var dr=$('#dr-go');if(dr)dr.textContent='Checkout';
+ $$('.dr footer .muted').forEach(function(p){p.textContent='Pay securely online, or request a custom / bulk order. Delivery in India: 7–20 days.'});
+ $$('.note,.info div').forEach(function(el){
+  if(/You do not pay until you get our payment link/.test(el.textContent))
+   el.innerHTML='<b>Made to order.</b> Pay securely online at checkout, or request a custom design/colour and we reply on WhatsApp.';
+  if(/₹0 now/.test(el.textContent))el.innerHTML='<b>Secure payment</b>UPI, cards & netbanking';
+  if(/Pay after we confirm/.test(el.textContent)&&el.children.length<2)el.textContent='Secure online payment';});
+ var pf2=$('#pform');
+ if(pf2&&(pf2.dataset.id==='crystal-cube'||pf2.dataset.id==='pearl-curve')){
+  var bulk=document.createElement('p');bulk.className='muted';bulk.style.marginTop='12px';
+  bulk.innerHTML='Ordering in bulk for a wedding? <a class="lnk" href="request-order.html">Request a bulk order</a> or <a class="lnk" href="'+wa('Hi PEACHE, I would like a bulk wedding favour order.')+'" target="_blank" rel="noopener">ask on WhatsApp</a> — single pieces can be paid for directly at checkout.';
+  pf2.appendChild(bulk)}
+})();
 $$('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
 
 /* hover colour slideshow (e.g. Crystal Cube amber -> pink -> yellow) */
