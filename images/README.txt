@@ -18,6 +18,10 @@ viola-front-satin.jpg Viola, front view with plum satin (main product image)
 viola-front.jpg      Viola, front view
 viola-side-detail.jpg Viola, side detail view showing slim depth
 viola-angle.jpg      Viola, angled view
+solitaire-front.jpg  Solitaire, front view with plum satin (main product image)
+solitaire-side.jpg   Solitaire, side view showing depth
+solitaire-angle.jpg  Solitaire, angled view
+solitaire-handle-detail.jpg Solitaire, triangular cut-out handle detail view
 
 Add each new original bag's photos here with clear lowercase names, e.g. <bag-name>-front.webp.
 holder.svg is the fallback placeholder shown when an image file is missing.

@@ -48,6 +48,15 @@ window.PEACHE={
    "img": "images/viola-front-satin.jpg",
    "blurb": "Amethyst crystals, finished in silver.",
    "tag": "New"
+  },
+  {
+   "id": "solitaire",
+   "name": "Solitaire",
+   "edit": "The Crystal Edit",
+   "price": 7999,
+   "img": "images/solitaire-front.jpg",
+   "blurb": "Black crystals, cut like a jewel.",
+   "tag": "New"
   }
  ]
 };
