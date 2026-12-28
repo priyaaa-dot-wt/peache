@@ -16,7 +16,7 @@ window.PEACHE={
   {
    "id": "onyx",
    "name": "Onyx",
-   "edit": "The Beaded Edit",
+   "edit": "The Pearl Edit",
    "price": 4499,
    "img": "images/onyx-front.jpg",
    "blurb": "Deep chocolate pearls, finished in gold.",
