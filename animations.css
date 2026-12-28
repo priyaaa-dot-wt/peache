@@ -3,7 +3,7 @@
 @keyframes peacheFadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
 @keyframes peacheBounceIn{0%{opacity:0;transform:translateY(24px) scale(.92)}60%{opacity:1;transform:translateY(-6px) scale(1.03)}80%{transform:translateY(3px) scale(.99)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes peacheFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(3deg)}}
-@keyframes peacheTwinkle{0%,100%{opacity:.15;transform:scale(.6) rotate(0deg)}50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
+50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
 @keyframes peacheMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes peacheBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes peacheWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg) scale(1.04)}75%{transform:rotate(2deg) scale(1.04)}}
@@ -17,7 +17,6 @@
 .hero-copy>*:nth-child(3){animation-delay:.32s}.hero-copy>*:nth-child(4){animation:peacheBounceIn .9s cubic-bezier(.34,1.56,.64,1) .5s both}
 .hero-copy>*:nth-child(5){animation-delay:.68s}
 .hero-img{animation:peacheKenBurns 16s ease-in-out infinite alternate;will-change:transform}
-.sparkle{position:absolute;color:#E4BE80;pointer-events:none;z-index:5;line-height:1;text-shadow:0 0 10px rgba(228,190,128,.8);animation:peacheTwinkle 2.6s ease-in-out infinite}
 .pearl-dot{position:absolute;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle at 32% 30%,#fff,#F7E8ED 55%,#E4BE80);box-shadow:0 3px 8px rgba(122,52,84,.25);animation:peacheFloat 5s ease-in-out infinite}
 
 /* marquee */
