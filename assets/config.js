@@ -57,6 +57,28 @@ window.PEACHE={
    "img": "images/solitaire-front.jpg",
    "blurb": "Black crystals, cut like a jewel.",
    "tag": "New"
+  },
+  {
+   "id": "crystal-cube",
+   "name": "The Crystal Cube",
+   "edit": "The Wedding Favour Edit",
+   "price": 1499,
+   "lining": 300,
+   "img": "images/crystal-cube-amber-fabric.jpg",
+   "blurb": "A little cube of colour for the celebration.",
+   "keywords": "amber pink yellow crystal cube wedding favour return gift satin pouch",
+   "tag": "New"
+  },
+  {
+   "id": "pearl-curve",
+   "name": "The Pearl Curve",
+   "edit": "The Wedding Favour Edit",
+   "price": 1699,
+   "lining": 300,
+   "img": "images/pearl-curve-fabric.jpg",
+   "blurb": "A soft curve of pearls for the big day.",
+   "keywords": "ivory pearl bucket curve wedding favour return gift pouch",
+   "tag": "New"
   }
  ]
 };
