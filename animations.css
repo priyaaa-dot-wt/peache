@@ -128,9 +128,3 @@ footer a:hover{transform:translateX(3px)}
  .hero-copy,.hero-pearl{translate:none!important}
  .hero-inner{transform:none!important;opacity:1!important}
 }
-
-/* ===== Bead spill on first scroll (owner request 2026-12-28) =====
-   Canvas overlay: beads pour from the hero image into the showcase.
-   Never blocks clicks; below the fixed nav (z-50). */
-.bead-spill-canvas{position:absolute;left:0;width:100%;pointer-events:none;z-index:30}
-@media (prefers-reduced-motion:reduce){.bead-spill-canvas{display:none!important}}
