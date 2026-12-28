@@ -1,0 +1,64 @@
+/* PEACHE lively animations — transform/opacity only, reduced-motion safe */
+@keyframes peacheKenBurns{from{transform:scale(1) translateY(0)}to{transform:scale(1.08) translateY(-1.5%)}}
+@keyframes peacheFadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes peacheBounceIn{0%{opacity:0;transform:translateY(24px) scale(.92)}60%{opacity:1;transform:translateY(-6px) scale(1.03)}80%{transform:translateY(3px) scale(.99)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes peacheFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
+@keyframes peacheMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes peacheBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes peacheWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg) scale(1.04)}75%{transform:rotate(2deg) scale(1.04)}}
+@keyframes peachePop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes peacheUnderline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes peacheGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(228,190,128,0))}50%{filter:drop-shadow(0 4px 14px rgba(228,190,128,.55))}}
+
+/* hero */
+.hero-copy>*{animation:peacheFadeUp .8s cubic-bezier(.16,1,.3,1) both}
+.hero-copy>*:nth-child(1){animation-delay:.05s}.hero-copy>*:nth-child(2){animation-delay:.18s}
+.hero-copy>*:nth-child(3){animation-delay:.32s}.hero-copy>*:nth-child(4){animation:peacheBounceIn .9s cubic-bezier(.34,1.56,.64,1) .5s both}
+.hero-copy>*:nth-child(5){animation-delay:.68s}
+.hero-img{animation:peacheKenBurns 16s ease-in-out infinite alternate;will-change:transform}
+.pearl-dot{position:absolute;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle at 32% 30%,#fff,#F7E8ED 55%,#E4BE80);box-shadow:0 3px 8px rgba(122,52,84,.25);animation:peacheFloat 5s ease-in-out infinite}
+
+/* marquee */
+.marquee{overflow:hidden;background:#9B496C;color:#F8E9EE;padding:12px 0;border-block:1px solid #B9758F}
+.marquee-track{display:flex;width:max-content;animation:peacheMarquee 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{white-space:nowrap;font:600 13px 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;padding-right:14px}
+.marquee-track b{color:#E4BE80;font-weight:400}
+
+/* cards: lift, tilt, pop */
+.luxury-card,article.group:not(.luxury-card){transition:transform .45s cubic-bezier(.34,1.4,.64,1),box-shadow .45s ease}
+.luxury-card:hover,article.group:not(.luxury-card):hover{transform:translateY(-10px) rotate(-.6deg) scale(1.015);box-shadow:0 24px 44px rgba(122,52,84,.22)}
+.luxury-card:nth-child(even):hover{transform:translateY(-10px) rotate(.6deg) scale(1.015)}
+.luxury-card img,article.group:not(.luxury-card) img{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.luxury-card:hover img,article.group:not(.luxury-card):hover img{transform:scale(1.03)}
+.luxury-card:hover .btn-pearl-luster,article.group:hover a[class*="bg-primary"]{animation:peacheWiggle .5s ease-in-out}
+.luxury-card span[class*="absolute"],article.group span[class*="absolute"]{animation:peacheBob 3s ease-in-out infinite}
+.reveal-on-scroll{transform:translateY(28px) scale(.97)}
+.reveal-on-scroll.is-revealed{transform:translateY(0) scale(1)}
+#product-grid .luxury-card:nth-child(2){transition-delay:.05s}#product-grid .luxury-card:nth-child(3){transition-delay:.1s}
+#product-grid .luxury-card:nth-child(4){transition-delay:.15s}#product-grid .luxury-card:nth-child(6){transition-delay:.05s}
+#product-grid .luxury-card:nth-child(7){transition-delay:.1s}#product-grid .luxury-card:nth-child(8){transition-delay:.15s}
+
+/* buttons, pills, nav */
+.btn-pearl-luster:active,button:active{transform:scale(.95)}
+.filter-pill{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .3s,color .3s}
+.filter-pill:hover{transform:translateY(-3px) scale(1.05)}
+#site-nav a{position:relative}
+#site-nav a::after{content:'';position:absolute;left:0;bottom:-3px;height:2px;width:100%;background:#E4BE80;border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+#site-nav a:hover::after{transform:scaleX(1)}
+
+/* headings + footer */
+main h2{position:relative}
+main h2::after{content:'';position:absolute;left:0;bottom:-10px;width:72px;height:3px;border-radius:3px;background:linear-gradient(90deg,#E4BE80,#9B496C);transform-origin:left;animation:peacheUnderline 1s cubic-bezier(.16,1,.3,1) both}
+.text-center h2{display:inline-block}
+.text-center h2::after{left:50%;margin-left:-36px;transform-origin:center}
+footer img[src="peache-logo.png"]{animation:peacheFloat 6s ease-in-out infinite,peacheGlow 4s ease-in-out infinite}
+footer a{transition:transform .3s ease,color .3s ease;display:inline-block}
+footer a:hover{transform:translateX(3px)}
+
+@media (prefers-reduced-motion:reduce){
+ *,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal-on-scroll{opacity:1!important;transform:none!important}
+ .marquee-track{animation:none!important;flex-wrap:wrap;width:auto}
+}
