@@ -91,3 +91,39 @@ details{background:#fff;border:1px solid var(--bd);border-radius:8px;margin-bott
 .ftr h4{font:600 12px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;color:#E4BE80}.ftr li{list-style:none;margin-bottom:8px}.ftr ul{padding:0}.ftr a{color:#F8E9EE}.ftr a:hover{color:#fff}.ftr .lnk{color:#E4BE80;border-bottom-color:#E4BE80}
 .fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:40px;padding-top:20px;border-top:1px solid #B9758F;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* lively animations */
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg) scale(1.04)}75%{transform:rotate(2deg) scale(1.04)}}
+@keyframes shimmer{0%{transform:translateX(-160%) skewX(-25deg)}100%{transform:translateX(280%) skewX(-25deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes underlineGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+main h1,main h2{animation:fadeUp .7s cubic-bezier(.16,1,.3,1) both}
+main h2{position:relative}
+main h2::after{content:'';position:absolute;left:0;bottom:-8px;width:64px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--acc),var(--pri));transform-origin:left;animation:underlineGrow 1s cubic-bezier(.16,1,.3,1) both}
+.card{transition:transform .45s cubic-bezier(.34,1.4,.64,1),box-shadow .45s ease}
+.card:hover{transform:translateY(-10px) rotate(-.6deg) scale(1.015);box-shadow:0 24px 44px rgba(122,52,84,.22)}
+.card:nth-child(even):hover{transform:translateY(-10px) rotate(.6deg) scale(1.015)}
+.card .im img{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.card:hover .im img{transform:scale(1.03)}
+.card .im .tag{animation:bob 3s ease-in-out infinite}
+.card:hover .btn{animation:wiggle .5s ease-in-out}
+.btn{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s,border-color .2s}
+.btn::after{content:'';position:absolute;top:0;left:0;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-160%) skewX(-25deg);pointer-events:none}
+.btn:hover::after{animation:shimmer .85s ease-out forwards}
+.btn:active,button:active{transform:scale(.95)}
+.nav a{position:relative;border-bottom:0}
+.nav a::after{content:'';position:absolute;left:0;bottom:-3px;height:2px;width:100%;background:#E4BE80;border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.thumbs button{transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .2s}
+.thumbs button:hover{transform:translateY(-4px) scale(1.06) rotate(-1deg)}
+.pdp .main img{transition:opacity .35s ease,transform .35s ease}
+.pdp .main img.swap{opacity:0;transform:scale(.985)}
+.chip{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s}
+.chip:hover{transform:translateY(-3px) scale(1.05)}
+.opt label{transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .2s,box-shadow .2s}
+.opt label:hover{transform:translateY(-2px)}
+.ftr img[src="peache-logo.png"],.ftr img[src="../peache-logo.png"]{animation:floaty 6s ease-in-out infinite;filter:drop-shadow(0 4px 12px rgba(228,190,128,.35))}
+.ftr a{transition:transform .3s ease,color .3s ease;display:inline-block}
+.ftr a:hover{transform:translateX(3px)}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

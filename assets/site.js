@@ -46,7 +46,7 @@ var pf=$('#pform');if(pf){var p=byId(pf.dataset.id),qv=1,mono=$('#mono'),mi=$('#
  $$('[data-pq]').forEach(function(b){b.onclick=function(){qv=Math.max(1,qv+ +b.dataset.pq);$('#qv').textContent=qv;pr()}});
  if(mono)mono.onchange=function(){mi.parentNode.style.display=mono.checked?'':'none';pr()};
  pf.onsubmit=function(e){e.preventDefault();var f=$('input[name=finish]:checked'),c=$('input[name=colour]:checked'),v=vimg();add({id:p.id,price:pr(),qty:qv,variant:c?'Colour: '+c.value:'',finish:f?f.value:'',mono:mono&&mono.checked?mi.value.toUpperCase().slice(0,3):'',note:$('#pnote').value.trim(),img:v?v.src:p.img})};
- $$('[data-img]').forEach(function(b){b.onclick=function(){$('#mainimg').src=b.dataset.img;if(b.dataset.alt)$('#mainimg').alt=b.dataset.alt;$$('[data-img]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});pr()}
+ $$('[data-img]').forEach(function(b){b.onclick=function(){var m=$('#mainimg');m.classList.add('swap');setTimeout(function(){m.src=b.dataset.img;m.onload=function(){m.classList.remove('swap')};setTimeout(function(){m.classList.remove('swap')},350)},160);if(b.dataset.alt)$('#mainimg').alt=b.dataset.alt;$$('[data-img]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});pr()}
 /* request order */
 var rf=$('#rform');if(rf){var sm=$('#rsum');
  if(!cart.length)sm.innerHTML='<p>Your bag is empty. <a class="lnk" href="shop.html">Shop all bags</a></p>';
