@@ -41,3 +41,5 @@ module.exports = async function (req, res) {
 // live keys redeploy
 
 // live keys production only
+
+// env names fixed
