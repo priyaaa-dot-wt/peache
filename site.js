@@ -50,7 +50,7 @@ if(page==='tracking'||page==='order-confirmation'){
    if(!x.ok)throw 0;if(!j.length){r.innerHTML='<p class="bg-[#f7e8ed] rounded-lg p-4">We could not find that order. Please check the order number and phone number.</p>';return}draw(j[0])}
   catch(e){r.innerHTML='<p class="bg-[#f7e8ed] rounded-lg p-4">Something went wrong. Please try again, or message us on WhatsApp.</p>'}}
  var ref=q.get('ref'),ph=q.get('phone');
- if(page==='order-confirmation'&&ref&&ph){$('#t-form').style.display='none';if(q.get('paid')){$('#t-title').textContent='Payment received — thank you!';$('#t-sub').innerHTML='Your order number is <b>'+esc(ref)+'</b>. Please keep it. We will message you on WhatsApp and start making your bag. Delivery in 7–20 days.'}else{$('#t-title').textContent='We got your order request';$('#t-sub').innerHTML='Your order number is <b>'+esc(ref)+'</b>. Please keep it. We will message you on WhatsApp to confirm.'}}
+ if(page==='order-confirmation'&&ref&&ph){$('#t-form').style.display='none';$('#t-title').textContent='We got your order request';$('#t-sub').innerHTML='Your order number is <b>'+esc(ref)+'</b>. Please keep it. We will message you on WhatsApp to confirm. You pay nothing until we confirm.'}
  $('#t-form').onsubmit=function(e){e.preventDefault();look($('#t-ref').value,$('#t-phone').value)};
  if(ref&&ph){$('#t-ref').value=ref;$('#t-phone').value=ph;look(ref,ph)}}
 
