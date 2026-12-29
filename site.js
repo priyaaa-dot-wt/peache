@@ -21,10 +21,10 @@ var money=function(n){return '₹'+Number(n).toLocaleString('en-IN')};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 d.querySelectorAll('a[href*="wa.me/91"]').forEach(function(a){a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+C.wa)});
 function rnd(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='',r=crypto.getRandomValues(new Uint8Array(6));for(var i=0;i<6;i++)s+=a[r[i]%a.length];return 'PCH-'+s}
-async function place(o){o.ref=rnd();var r=await fetch(C.url+'/rest/v1/orders',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(o)});if(!r.ok)throw new Error(await r.text());return o.ref}
+async function place(o){o.ref=o.ref||rnd();var r=await fetch(C.url+'/rest/v1/orders',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(o)});if(!r.ok)throw new Error(await r.text());return o.ref}
 async function send(e,o){var b=e.target.querySelector('[type=submit]');if(b){b.disabled=true;b.style.opacity='.6'}
- try{var ref=await place(o);location.href='order-confirmation.html?ref='+ref+'&phone='+encodeURIComponent(o.phone)}
- catch(x){if(b){b.disabled=false;b.style.opacity=''}alert('Sorry, we could not save your order. Please message us on WhatsApp instead.');window.open('https://wa.me/'+C.wa+'?text='+encodeURIComponent('Hi PEACHE, I want to order: '+o.items.map(function(i){return i.name+(i.qty?' x'+i.qty:'')}).join(', ')+'. Name: '+o.name))}}
+ o.ref=o.ref||rnd();try{var ref=await place(o);location.href='order-confirmation.html?ref='+ref+'&phone='+encodeURIComponent(o.phone)}
+ catch(x){if(b){b.disabled=false;b.style.opacity=''}alert('Sorry, we could not save your order. Please message us on WhatsApp instead.');window.open('https://wa.me/'+C.wa+'?text='+encodeURIComponent('Hi PEACHE, I want to order.\nReference: '+o.ref+'\n'+o.items.map(function(i){return i.name+(i.qty?' x'+i.qty:'')}).join(', ')+'\nName: '+o.name+'\nPhone: '+o.phone))}}
 if(page==='index'){
  window.handleOrderSubmit=function(e){e.preventDefault();var i=e.target.querySelectorAll('input'),nm=$('#modal-product-name').textContent,items,total;
   if(/^Your Bag/.test(nm)){items=[].slice.call(d.querySelectorAll('#cart-items-container > div[id^=cart-item]')).map(function(r){var qe=r.querySelector('span[id^=qty-]');return{name:r.querySelector('h3').textContent.trim(),qty:qe?+qe.textContent:1}});total=typeof cartTotalAmount!=='undefined'?cartTotalAmount:0}
@@ -38,7 +38,7 @@ if(page==='tracking'||page==='order-confirmation'){
  function draw(o){var i=IDX[o.status]||0,can=o.status==='cancelled';
   var steps=ST.map(function(s,k){var on=!can&&k<=i,cur=!can&&k===i;return '<div class="p-3 rounded-lg text-center '+(cur?'bg-[#9b496c] text-white':on?'bg-[#f7e8ed] text-[#7a3454]':'bg-white border border-[#ecd8de] text-[#6b4a57] opacity-60')+'"><div class="text-[11px] uppercase tracking-wider font-medium">'+(k+1)+'. '+s+'</div></div>'}).join('');
   var items=(o.items||[]).map(function(x){return '<li class="py-2 border-b border-[#ecd8de]">'+esc(x.name)+(x.qty?' × '+esc(x.qty):'')+(x.options?'<br><small>'+esc(x.options)+'</small>':'')+'</li>'}).join('');
-  var msg='Hi PEACHE, my order number is '+o.ref;
+  var msg='Hi PEACHE, my order reference is '+o.ref;
   $('#t-result').innerHTML='<div class="bg-white border border-[#ecd8de] rounded-xl p-6"><p class="text-[11px] uppercase tracking-[0.2em]">Order number</p><p class="text-3xl text-[#7a3454]" style="font-family:\'Playfair Display\',serif">'+esc(o.ref)+'</p>'
   +(can?'<p class="mt-3 font-medium text-[#7a3454]">This order was cancelled. Message us if you have questions.</p>':'')
   +'<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mt-5">'+steps+'</div>'
@@ -47,11 +47,12 @@ if(page==='tracking'||page==='order-confirmation'){
   +'<a class="inline-block mt-5 bg-[#9b496c] hover:bg-[#7a3454] text-white px-6 py-3 rounded" href="https://wa.me/'+C.wa+'?text='+encodeURIComponent(msg)+'">Message us on WhatsApp</a></div>'}
  async function look(ref,phone){var r=$('#t-result');r.innerHTML='<p>Looking...</p>';
   try{var x=await fetch(C.url+'/rest/v1/rpc/track_order',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({p_ref:ref,p_phone:phone})}),j=await x.json();
-   if(!x.ok)throw 0;if(!j.length){r.innerHTML='<p class="bg-[#f7e8ed] rounded-lg p-4">We could not find that order. Please check the order number and phone number.</p>';return}draw(j[0])}
+   if(!x.ok)throw 0;if(!j.length){r.innerHTML='<p class="bg-[#f7e8ed] rounded-lg p-4">We could not find that order. Please check the order reference (PCH-…) and WhatsApp/phone number.</p>';return}draw(j[0])}
   catch(e){r.innerHTML='<p class="bg-[#f7e8ed] rounded-lg p-4">Something went wrong. Please try again, or message us on WhatsApp.</p>'}}
  var ref=q.get('ref'),ph=q.get('phone');
- if(page==='order-confirmation'&&ref&&ph){$('#t-form').style.display='none';if(q.get('paid')){$('#t-title').textContent='Payment received — thank you!';$('#t-sub').innerHTML='Your order number is <b>'+esc(ref)+'</b>. Please keep it. We will message you on WhatsApp and start making your bag. Delivery in 7–20 days.'}else{$('#t-title').textContent='We got your order request';$('#t-sub').innerHTML='Your order number is <b>'+esc(ref)+'</b>. Please keep it. We will message you on WhatsApp to confirm.'}}
- $('#t-form').onsubmit=function(e){e.preventDefault();look($('#t-ref').value,$('#t-phone').value)};
+ if(page==='order-confirmation'&&ref&&!ph){$('#t-title').textContent=q.get('paid')?'Payment received — thank you!':'We got your order request';$('#t-sub').innerHTML='Your order reference is <b>'+esc(ref)+'</b>. Please keep it. Enter it with your WhatsApp/phone number below to see your order.';$('#t-ref').value=ref}
+ if(page==='order-confirmation'&&ref&&ph){$('#t-form').style.display='none';if(q.get('paid')){$('#t-title').textContent='Payment received — thank you!';$('#t-sub').innerHTML='Your order reference is <b>'+esc(ref)+'</b>. Please keep it — you can track your order with this reference and your WhatsApp/phone number. We will message you on WhatsApp and start making your bag. Delivery in 7–20 days.'}else{$('#t-title').textContent='We got your order request';$('#t-sub').innerHTML='Your order reference is <b>'+esc(ref)+'</b>. Please keep it — you can track your order with this reference and your WhatsApp/phone number. We will message you on WhatsApp to confirm.'}}
+ $('#t-form').onsubmit=function(e){e.preventDefault();look($('#t-ref').value.trim().toUpperCase(),$('#t-phone').value.trim())};
  if(ref&&ph){$('#t-ref').value=ref;$('#t-phone').value=ph;look(ref,ph)}}
 
 /* hover colour slideshow (e.g. Crystal Cube amber -> pink -> yellow) */
