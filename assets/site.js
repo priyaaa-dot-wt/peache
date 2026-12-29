@@ -85,7 +85,7 @@ var rf=$('#rform');if(rf){var sm=$('#rsum'),payBtn=$('#paybtn'),reqBtn=$('#reqbt
   setBusy(true);payMsg.textContent='Sending your request…';
   var ref='PCH-'+Date.now().toString(36).toUpperCase().slice(-6);
   var o={ref:ref,name:d.name,phone:d.phone,email:d.email||null,address:d.address,event_date:d.event||null,
-   note:[d.notes,'Custom / bulk request via website'].filter(Boolean).join('\n'),
+   note:[d.notes,'Custom / Wedding Favour bulk request via website'].filter(Boolean).join('\n'),
    items:cart.map(function(i){return{name:byId(i.id).name,qty:i.qty,price:i.price,options:[i.variant,i.finish,i.mono?'Gift note: '+i.mono:'',i.note].filter(Boolean).join(' · ')}}),
    total:total()};
   try{
@@ -106,10 +106,10 @@ var ff=$('#fform');if(ff)ff.onsubmit=function(e){e.preventDefault();var d={};new
 
 /* checkout copy (pay online / request custom) */
 (function(){var dr=$('#dr-go');if(dr)dr.textContent='Checkout';
- $$('.dr footer .muted').forEach(function(p){p.textContent='Pay securely online, or request a custom / bulk order. Delivery in India: 7–20 days.'});
+ $$('.dr footer .muted').forEach(function(p){p.textContent='Pay securely online, or request a custom order (all bags) or a Wedding Favour bulk order. Delivery in India: 7–20 days.'});
  $$('.note,.info div').forEach(function(el){
   if(/You do not pay until you get our payment link/.test(el.textContent))
-   el.innerHTML='<b>Made to order.</b> Pay securely online at checkout, or request a custom design/colour and we reply on WhatsApp.';
+   el.innerHTML='<b>Made to order.</b> Pay securely online at checkout, or request a custom design/colour (available for all bags) and we reply on WhatsApp.';
   if(/₹0 now/.test(el.textContent))el.innerHTML='<b>Secure payment</b>UPI, cards & netbanking';
   if(/Pay after we confirm/.test(el.textContent)&&el.children.length<2)el.textContent='Secure online payment';});
  var pf2=$('#pform');
