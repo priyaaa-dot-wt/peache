@@ -11,6 +11,7 @@ const CATALOG = {
   "pearl-curve":  { name: "The Pearl Curve",  price: 1699, lining: 300 }
 };
 const COLOURS = ["Amber", "Pink", "Yellow"];
+const SHIPPING_RUPEES = 199; // flat shipping on all orders, across India
 
 // finish strings come from the product pages, e.g.
 // "Without fabric", "With fabric (inner lining)", "With fabric (satin pouch inside)"
@@ -18,7 +19,7 @@ function hasLining(finish) {
   return /^with fabric/i.test(String(finish || "").trim());
 }
 
-// Returns { items: [normalised], totalRupees } or throws Error with .status
+// Returns { items, subtotalRupees, shippingRupees, totalRupees } (total includes flat shipping) or throws Error with .status
 function validateItems(raw) {
   if (!Array.isArray(raw) || !raw.length) throw err("Your bag is empty.", 400);
   if (raw.length > 20) throw err("Too many items.", 400);
@@ -43,7 +44,7 @@ function validateItems(raw) {
       options: [variant, finish].filter(Boolean).join(" · ")
     };
   });
-  return { items: items, totalRupees: total };
+  return { items: items, subtotalRupees: total, shippingRupees: SHIPPING_RUPEES, totalRupees: total + SHIPPING_RUPEES };
 }
 
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); }

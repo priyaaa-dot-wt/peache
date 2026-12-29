@@ -30,7 +30,7 @@ module.exports = async function (req, res) {
     });
     const j = await r.json().catch(function () { return {}; });
     if (!r.ok || !j.id) return res.status(502).json({ error: "Could not start payment. Please try again or message us on WhatsApp." });
-    return res.status(200).json({ orderId: j.id, amount: amount, currency: "INR", keyId: keyId, total: v.totalRupees });
+    return res.status(200).json({ orderId: j.id, amount: amount, currency: "INR", keyId: keyId, subtotal: v.subtotalRupees, shipping: v.shippingRupees, total: v.totalRupees });
   } catch (e) {
     return res.status(e.status || 500).json({ error: e.status ? e.message : "Something went wrong. Please try again." });
   }
