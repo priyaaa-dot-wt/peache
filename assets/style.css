@@ -130,3 +130,8 @@ main h2::after{content:'';position:absolute;left:0;bottom:-8px;width:64px;height
 
 /* product card names: no heading underline */
 .card h2::after{content:none!important;display:none!important}
+
+/* centred headings: centre the gold underline, no hanging dash at left */
+[style*="text-align:center"] h2::after,[style*="text-align: center"] h2::after,.center h2::after{left:50%;margin-left:-32px;transform-origin:center}
+main h2{margin-bottom:18px}
+[style*="text-align:center"] p{max-width:560px;margin-left:auto;margin-right:auto}

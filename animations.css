@@ -131,3 +131,6 @@ footer a:hover{transform:translateX(3px)}
 
 /* product card names: no heading underline (it struck through the tagline) */
 main article h2::after,main .luxury-card h2::after{content:none!important;display:none!important}
+
+/* centred headings: centre the gold underline, no hanging dash at left */
+.text-center h2::after,h2.text-center::after,[style*="text-align:center"] h2::after,[style*="text-align: center"] h2::after{left:50%!important;margin-left:-36px;transform-origin:center}
