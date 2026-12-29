@@ -11,7 +11,7 @@ function add(it){var k=[it.id,it.variant,it.finish,it.mono,it.note].join('|'),f=
  if(f)f.qty+=it.qty;else{it.key=k;cart.push(it)}save();open('dr')}
 function draw(){var n=cart.reduce(function(s,i){return s+i.qty},0),b=$('.badge');b.textContent=n;b.style.display=n?'grid':'none';
  var box=$('#dr-items');if(!box)return;
- box.innerHTML=cart.length?cart.map(function(i,x){var p=byId(i.id);return'<div class="li"><img src="'+(i.img||p.img)+'" alt=""><div><h4>'+p.name+'</h4><div class="muted">'+[i.variant,i.finish,i.mono?'Initials: '+i.mono:'',i.note].filter(Boolean).join(' · ')+'</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="qty"><button data-q="'+x+'" data-d="-1" aria-label="Less">−</button><b>'+i.qty+'</b><button data-q="'+x+'" data-d="1" aria-label="More">+</button></span><b>'+inr(i.price*i.qty)+'</b></div><button class="x" style="font-size:13px;text-decoration:underline" data-rm="'+x+'">Remove</button></div></div>'}).join(''):'<p style="padding:32px 0">Your bag is empty. <a class="lnk" href="shop.html">Shop all bags</a></p>';
+ box.innerHTML=cart.length?cart.map(function(i,x){var p=byId(i.id);return'<div class="li"><img src="'+(i.img||p.img)+'" alt=""><div><h4>'+p.name+'</h4><div class="muted">'+[i.variant,i.finish,i.mono?'Gift note: '+i.mono:'',i.note].filter(Boolean).join(' · ')+'</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="qty"><button data-q="'+x+'" data-d="-1" aria-label="Less">−</button><b>'+i.qty+'</b><button data-q="'+x+'" data-d="1" aria-label="More">+</button></span><b>'+inr(i.price*i.qty)+'</b></div><button class="x" style="font-size:13px;text-decoration:underline" data-rm="'+x+'">Remove</button></div></div>'}).join(''):'<p style="padding:32px 0">Your bag is empty. <a class="lnk" href="shop.html">Shop all bags</a></p>';
  $('#dr-total').textContent=inr(total());$('#dr-go').style.display=cart.length?'':'none'}
 function open(w){$('#'+w).classList.add('on');if(w==='dr')$('#ov').classList.add('on');if(w==='sr')setTimeout(function(){$('#sq').focus()},50)}
 function closeAll(){$$('.dr,.sr,.ov').forEach(function(e){e.classList.remove('on')})}
@@ -50,7 +50,7 @@ var pf=$('#pform');if(pf){var p=byId(pf.dataset.id),qv=1,mono=$('#mono'),mi=$('#
 /* checkout: pay now (Razorpay) or request order (custom / bulk) */
 var rf=$('#rform');if(rf){var sm=$('#rsum'),payBtn=$('#paybtn'),reqBtn=$('#reqbtn'),payMsg=$('#paymsg');
  if(!cart.length){sm.innerHTML='<p>Your bag is empty. <a class="lnk" href="shop.html">Shop all bags</a></p>';if(payBtn)payBtn.disabled=true;if(reqBtn)reqBtn.disabled=true}
- else{sm.innerHTML=cart.map(function(i){return'<div class="row"><span>'+byId(i.id).name+' × '+i.qty+'<br><span class="muted">'+[i.variant,i.finish,i.mono?'Initials: '+i.mono:'',i.note].filter(Boolean).join(' · ')+'</span></span><b>'+inr(i.price*i.qty)+'</b></div>'}).join('')+'<div class="row t"><span>Total</span><span>'+inr(total())+'</span></div>';
+ else{sm.innerHTML=cart.map(function(i){return'<div class="row"><span>'+byId(i.id).name+' × '+i.qty+'<br><span class="muted">'+[i.variant,i.finish,i.mono?'Gift note: '+i.mono:'',i.note].filter(Boolean).join(' · ')+'</span></span><b>'+inr(i.price*i.qty)+'</b></div>'}).join('')+'<div class="row t"><span>Total</span><span>'+inr(total())+'</span></div>';
   if(payBtn)payBtn.textContent='Pay now · '+inr(total())}
  function formData(){var d={};new FormData(rf).forEach(function(v,k){d[k]=String(v).trim()});return d}
  function valid(){if(!cart.length)return false;if(!rf.reportValidity())return false;return true}
@@ -86,7 +86,7 @@ var rf=$('#rform');if(rf){var sm=$('#rsum'),payBtn=$('#paybtn'),reqBtn=$('#reqbt
   var ref='PCH-'+Date.now().toString(36).toUpperCase().slice(-6);
   var o={ref:ref,name:d.name,phone:d.phone,email:d.email||null,address:d.address,event_date:d.event||null,
    note:[d.notes,'Custom / bulk request via website'].filter(Boolean).join('\n'),
-   items:cart.map(function(i){return{name:byId(i.id).name,qty:i.qty,price:i.price,options:[i.variant,i.finish,i.mono?'Initials: '+i.mono:'',i.note].filter(Boolean).join(' · ')}}),
+   items:cart.map(function(i){return{name:byId(i.id).name,qty:i.qty,price:i.price,options:[i.variant,i.finish,i.mono?'Gift note: '+i.mono:'',i.note].filter(Boolean).join(' · ')}}),
    total:total()};
   try{
    var r=await fetch(P.url+'/rest/v1/orders',{method:'POST',headers:{apikey:P.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(o)});
@@ -95,7 +95,7 @@ var rf=$('#rform');if(rf){var sm=$('#rsum'),payBtn=$('#paybtn'),reqBtn=$('#reqbt
   var local={ref:ref,date:new Date().toISOString(),items:cart,total:total(),name:d.name,phone:d.phone,address:d.address,event:d.event,notes:d.notes};
   var all=ld('peache_orders',[]);all.push(local);sv('peache_orders',all);cart=[];sv('peache_cart',cart);
   location.href='order-received.html?ref='+ref}}
-function msg(o){return'Hi PEACHE, I would like to request an order.\nReference: '+o.ref+'\n\n'+o.items.map(function(i){return'• '+byId(i.id).name+' × '+i.qty+' ('+inr(i.price*i.qty)+')'+[i.variant,i.finish,i.mono?'initials '+i.mono:'',i.note].filter(Boolean).map(function(x){return'\n   '+x}).join('')}).join('\n')+'\n\nTotal: '+inr(o.total)+'\nName: '+o.name+'\nPhone: '+o.phone+'\nAddress: '+o.address+(o.event?'\nEvent date: '+o.event:'')+(o.notes?'\nNotes: '+o.notes:'')}
+function msg(o){return'Hi PEACHE, I would like to request an order.\nReference: '+o.ref+'\n\n'+o.items.map(function(i){return'• '+byId(i.id).name+' × '+i.qty+' ('+inr(i.price*i.qty)+')'+[i.variant,i.finish,i.mono?'gift note '+i.mono:'',i.note].filter(Boolean).map(function(x){return'\n   '+x}).join('')}).join('\n')+'\n\nTotal: '+inr(o.total)+'\nName: '+o.name+'\nPhone: '+o.phone+'\nAddress: '+o.address+(o.event?'\nEvent date: '+o.event:'')+(o.notes?'\nNotes: '+o.notes:'')}
 var rc=$('#rcv');if(rc){var ref=new URLSearchParams(location.search).get('ref'),o=ld('peache_orders',[]).filter(function(x){return x.ref===ref})[0];
  if(o){$('#rref').textContent=o.ref;$('#rwa').href=wa(msg(o))}else rc.innerHTML='<p>We could not find this request on this device. <a class="lnk" href="shop.html">Shop all bags</a></p>'}
 var tf=$('#tform');if(tf)tf.onsubmit=function(e){e.preventDefault();var r=$('#tref').value.trim().toUpperCase(),o=ld('peache_orders',[]).filter(function(x){return x.ref===r})[0],out=$('#tout');
