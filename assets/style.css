@@ -54,7 +54,7 @@ p+p{margin-top:.8em}
 .ig{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.ig .img{aspect-ratio:1;border-radius:6px;overflow:hidden}
 @media(max-width:700px){.ig{grid-template-columns:repeat(3,1fr)}.ig .img:nth-child(n+4){display:none}}
 /* shop */
-.crumb{font-size:14px;padding:24px 0 8px}.crumb a:hover{color:var(--h)}
+.crumb{font-size:14px;padding-block:24px 8px}.crumb a:hover{color:var(--h)}
 .bar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:28px 0;padding-bottom:20px;border-bottom:1px solid var(--bd)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:8px 16px;border:1px solid var(--bd);background:var(--band);border-radius:99px;font-size:14px}.chip[aria-current]{background:var(--pri);border-color:var(--pri);color:#fff}
 select,input,textarea{font:inherit;color:var(--b);background:#fff;border:1px solid var(--bd);border-radius:4px;padding:11px 12px;width:100%}
