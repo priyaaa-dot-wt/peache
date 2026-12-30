@@ -1,7 +1,7 @@
 /* Shared bag drawer for home/shop — same peache_cart as product/checkout pages */
 (function(){
 var NAMES={merlot:'Merlot',onyx:'Onyx',ivy:'Ivy',selene:'Selene',viola:'Viola',solitaire:'Solitaire','crystal-cube':'The Crystal Cube','pearl-curve':'The Pearl Curve'};
-var SHIP=199,inr=function(n){return'₹'+n.toLocaleString('en-IN')};
+var inr=function(n){return'₹'+n.toLocaleString('en-IN')};
 var cart=[];try{cart=JSON.parse(localStorage.getItem('peache_cart'))||[]}catch(e){}
 var css='.pcd-ov{position:fixed;inset:0;background:rgba(107,74,87,.35);z-index:90;display:none}.pcd-ov.on{display:block}'
 +'.pcd{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#FDF8F9;z-index:95;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(122,52,84,.25);font-family:"DM Sans",sans-serif;color:#6B4A57}'
@@ -29,7 +29,7 @@ function draw(){
   +'<button class="rm" data-pcd-rm="'+x+'">Remove</button></div></div>'}).join('')
  :'<p style="padding:32px 0">Your bag is empty. <a href="shop.html" style="color:#9B496C">Shop all bags</a></p>';
  if(cart.length){var sub=cart.reduce(function(s,i){return s+i.price*i.qty},0);
-  ft.innerHTML='<div class="row"><span>Subtotal</span><span>'+inr(sub)+'</span></div><div class="row"><span>Shipping (flat, across India)</span><span>'+inr(SHIP)+'</span></div><div class="row" style="font-weight:700;color:#7A3454"><span>Total</span><span>'+inr(sub+SHIP)+'</span></div>'
+  ft.innerHTML='<div class="row" style="font-weight:700;color:#7A3454"><span>Subtotal</span><span>'+inr(sub)+'</span></div><p class="muted" style="margin:0">Shipping is calculated at checkout.</p>'
   +'<p class="muted" style="margin:0">Pay securely online, or request a custom order (all bags) or a Wedding Favour bulk order. Delivery 7–20 days.</p><a class="btn" href="request-order.html">Checkout</a>';
  }else ft.innerHTML='';
 }

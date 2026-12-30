@@ -117,7 +117,7 @@ var ff=$('#fform');if(ff)ff.onsubmit=async function(e){e.preventDefault();var d=
 
 /* checkout copy (pay online / request custom) */
 (function(){var dr=$('#dr-go');if(dr)dr.textContent='Checkout';
- $$('.dr footer .muted').forEach(function(p){p.textContent='Pay securely online, or request a custom order (all bags) or a Wedding Favour bulk order. Flat shipping ₹199 across India · Delivery 7–20 days.'});
+ $$('.dr footer .muted').forEach(function(p){p.textContent='Pay securely online, or request a custom order (all bags) or a Wedding Favour bulk order. Delivery 7–20 days.'});
  $$('.note,.info div').forEach(function(el){
   if(/You do not pay until you get our payment link/.test(el.textContent))
    el.innerHTML='<b>Made to order.</b> Pay securely online at checkout, or request a custom design/colour (available for all bags) and we reply on WhatsApp.';
