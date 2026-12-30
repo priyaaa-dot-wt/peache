@@ -39,7 +39,7 @@ $('#menu').onclick=function(){menu(true)};$('#shade').onclick=function(){menu(fa
 function wa(o){var p=String(o.phone).replace(/\D/g,'');if(p.length===10)p='91'+p;var t='Hi '+o.name+', this is PEACHE about your order '+o.ref+'. ';
  if(paid(o)&&(o.status==='under_review'||o.status==='confirmed'))t+='We received your order and will confirm your delivery date soon.';
  else if(o.status==='under_review'||o.status==='confirmed')t+='Your order is confirmed.'+(o.total?' Total: '+money(o.total)+'.':'')+(o.delivery_date?' Delivery date: '+o.delivery_date+'.':'')+(o.payment_link?' You can pay here: '+o.payment_link:'');
- else if(o.status==='paid')t+='We got your payment. Thank you! We are making your bag now.';else if(o.status==='ready')t+='Your bag is ready and will be sent soon.';
+ else if(o.status==='paid')t+='We got your payment. Thank you! Your order is confirmed and being prepared for dispatch within 7–20 days.';else if(o.status==='ready')t+='Your bag is ready and will be sent soon.';
  else if(o.status==='dispatched')t+='Your bag has been sent.'+(o.courier?' Courier: '+o.courier+'.':'')+(o.awb?' Tracking number: '+o.awb+'.':'');else if(o.status==='delivered')t+='Your bag has been delivered. We hope you love it!';
  return 'https://wa.me/'+p+'?text='+encodeURIComponent(t)}
 function detail(){var o=orders.filter(function(x){return x.id===sel})[0];if(!o){$('#detail').innerHTML='';return}
