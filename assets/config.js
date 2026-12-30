@@ -19,7 +19,7 @@ window.PEACHE={
    "id": "onyx",
    "name": "Onyx",
    "edit": "The Pearl Edit",
-   "price": 4999,
+   "price": 5999,
    "img": "images/onyx-front.jpg",
    "blurb": "Deep chocolate pearls, finished in gold.",
    "tag": "New"
@@ -46,7 +46,7 @@ window.PEACHE={
    "id": "viola",
    "name": "Viola",
    "edit": "The Crystal Edit",
-   "price": 4999,
+   "price": 5999,
    "img": "images/viola-front-satin.jpg",
    "blurb": "Amethyst crystals, finished in silver.",
    "tag": "New"

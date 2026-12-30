@@ -2,10 +2,10 @@
 // Prices are validated here so the client can never tamper with amounts.
 const CATALOG = {
   "merlot":       { name: "Merlot",           price: 8999, lining: 299 },
-  "onyx":         { name: "Onyx",             price: 4999, lining: 299 },
+  "onyx":         { name: "Onyx",             price: 5999, lining: 299 },
   "ivy":          { name: "Ivy",              price: 6999, lining: 299 },
   "selene":       { name: "Selene",           price: 6599, lining: 299 },
-  "viola":        { name: "Viola",            price: 4999, lining: 299 },
+  "viola":        { name: "Viola",            price: 5999, lining: 299 },
   "solitaire":    { name: "Solitaire",        price: 9999, lining: 299 },
   "crystal-cube": { name: "The Crystal Cube", price: 2499, lining: 249 },
   "pearl-curve":  { name: "The Pearl Curve",  price: 2999, lining: 249 }
