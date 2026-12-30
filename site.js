@@ -65,3 +65,17 @@ document.querySelectorAll('[data-hover-slides]').forEach(function(img){
  start();document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
 });
 })();
+
+/* newsletter signup -> Supabase */
+(function(){var C=window.PEACHE;if(!C)return;
+document.querySelectorAll('footer form').forEach(function(f){
+ var i=f.querySelector('input[type=email]'),b=f.querySelector('button'),m=f.querySelector(':scope > span');
+ if(!i||!b||!m)return;b.type='submit';i.required=true;i.maxLength=120;i.name='email';i.autocomplete='email';i.setAttribute('aria-label','Email address');m.setAttribute('role','status');
+ f.addEventListener('submit',async function(e){e.preventDefault();
+  var email=i.value.trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.textContent='Please enter a valid email address.';i.focus();return}
+  b.disabled=true;m.textContent='Saving...';
+  try{var r=await fetch(C.url+'/rest/v1/newsletter_subscribers',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({email:email})});
+   if(!r.ok&&r.status!==409)throw 0;m.textContent='Thank you, you are on the list.';i.value=''}
+  catch(x){m.textContent='Sorry, that did not work. Please try again.'}
+  b.disabled=false})})})();
