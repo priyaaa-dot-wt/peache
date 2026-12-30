@@ -35,7 +35,8 @@ if(page==='index'){
   send(e,{name:i[0].value.trim(),phone:i[1].value.trim(),event_date:i[2].value||null,note:f.querySelector('textarea').value.trim()||null,items:[{name:'Wedding favours ('+f.querySelector('select').value+')',qty:null}],total:0})}}
 if(page==='tracking'||page==='order-confirmation'){
  var ST=['Order Submitted','Under Review','Confirmed','Payment Received','Ready to Dispatch','Dispatched','Delivered'],IDX={under_review:1,confirmed:2,paid:3,ready:4,dispatched:5,delivered:6};
- function draw(o){var i=IDX[o.status]||0,can=o.status==='cancelled';
+ function fmtDate(v){var m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]:String(v||'')}
+function draw(o){var i=IDX[o.status]||0,can=o.status==='cancelled';
   var steps=ST.map(function(s,k){var on=!can&&k<=i,cur=!can&&k===i;return '<div class="p-3 rounded-lg text-center '+(cur?'bg-[#9b496c] text-white':on?'bg-[#f7e8ed] text-[#7a3454]':'bg-white border border-[#ecd8de] text-[#6b4a57] opacity-60')+'"><div class="text-[11px] uppercase tracking-wider font-medium">'+(k+1)+'. '+s+'</div></div>'}).join('');
   var items=(o.items||[]).map(function(x){return '<li class="py-2 border-b border-[#ecd8de]">'+esc(x.name)+(x.qty?' × '+esc(x.qty):'')+(x.options?'<br><small>'+esc(x.options)+'</small>':'')+'</li>'}).join('');
   var msg='Hi PEACHE, my order reference is '+o.ref;
@@ -43,7 +44,7 @@ if(page==='tracking'||page==='order-confirmation'){
   +(can?'<p class="mt-3 font-medium text-[#7a3454]">This order was cancelled. Message us if you have questions.</p>':'')
   +'<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mt-5">'+steps+'</div>'
   +'<ul class="mt-5">'+items+'</ul>'+(o.total?'<p class="mt-3 text-right"><b>Total: '+money(o.total)+'</b></p>':'<p class="mt-3 text-sm">We will tell you the price on WhatsApp.</p>')
-  +'<div class="mt-4 text-sm bg-[#f7e8ed] rounded-lg p-4">'+(o.delivery_date?'<p>Delivery date: <b>'+esc(o.delivery_date)+'</b></p>':'<p>We will confirm your delivery date on WhatsApp.</p>')+(o.courier?'<p>Courier: '+esc(o.courier)+(o.awb?' · Tracking number: <b>'+esc(o.awb)+'</b>':'')+'</p>':'')+'<p>Delivery: 7–20 days in India.</p></div>'
+  +'<div class="mt-4 text-sm bg-[#f7e8ed] rounded-lg p-4">'+(o.delivery_date?'<p>Delivery date: <b>'+esc(fmtDate(o.delivery_date))+'</b></p>':'<p>We will confirm your delivery date on WhatsApp.</p>')+(o.courier?'<p>Courier: '+esc(o.courier)+(o.awb?' · Tracking number: <b>'+esc(o.awb)+'</b>':'')+'</p>':'')+'<p>Delivery: 7–20 days in India.</p></div>'
   +'<a class="inline-block mt-5 bg-[#9b496c] hover:bg-[#7a3454] text-white px-6 py-3 rounded" href="https://wa.me/'+C.wa+'?text='+encodeURIComponent(msg)+'">Message us on WhatsApp</a></div>'}
  async function look(ref,phone){var r=$('#t-result');r.innerHTML='<p>Looking...</p>';
   try{var x=await fetch(C.url+'/rest/v1/rpc/track_order',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({p_ref:ref,p_phone:phone})}),j=await x.json();
