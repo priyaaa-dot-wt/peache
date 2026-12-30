@@ -120,7 +120,7 @@ var ff=$('#fform');if(ff)ff.onsubmit=async function(e){e.preventDefault();var d=
  $$('.dr footer .muted').forEach(function(p){p.textContent='Pay securely online, or request a custom order (all bags) or a Wedding Favour bulk order. Delivery 7–20 days.'});
  $$('.note,.info div').forEach(function(el){
   if(/You do not pay until you get our payment link/.test(el.textContent))
-   el.innerHTML='<b>Made to order.</b> Pay securely online at checkout, or request a custom design/colour (available for all bags) and we reply on WhatsApp.';
+   el.innerHTML='<b>Handcrafted in small batches.</b> Pay securely online at checkout, or request a custom design/colour (available for all bags) and we reply on WhatsApp.';
   if(/₹0 now/.test(el.textContent))el.innerHTML='<b>Secure payment</b>UPI, cards & netbanking';
   if(/Pay after we confirm/.test(el.textContent)&&el.children.length<2)el.textContent='Secure online payment';});
  var pf2=$('#pform');
