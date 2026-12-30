@@ -20,7 +20,7 @@ window.PEACHE={
    "name": "Onyx",
    "edit": "The Pearl Edit",
    "price": 5999,
-   "img": "images/onyx-front.jpg",
+   "img": "images/onyx-angle.jpg",
    "blurb": "Deep chocolate pearls, finished in gold.",
    "tag": "New"
   },
