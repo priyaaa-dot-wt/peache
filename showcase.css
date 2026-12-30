@@ -1,0 +1,73 @@
+/* PEACHE reel-style swipe showcase (SIP THEORY-inspired) + premium scroll polish.
+   Pearl/crystal dots only. Every slide is a true 3:2 photo like Merlot,
+   filling the card edge-to-edge with a redone blush/plum satin background. */
+.bag-showcase{position:relative;overflow:hidden;color:#FDF8F9;background:#4a1428;isolation:isolate;outline:none}
+.bag-showcase:focus-visible{box-shadow:inset 0 0 0 3px #E4BE80}
+.showcase-bg{position:absolute;inset:0;z-index:-2}
+.showcase-bg span{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.showcase-bg .bg-merlot{background:radial-gradient(110% 120% at 85% 10%,#9B496C 0%,#7A3454 45%,#4a1428 100%)}
+.showcase-bg .bg-onyx{background:radial-gradient(110% 120% at 85% 10%,#6B4A57 0%,#4a2c1e 48%,#211310 100%)}
+.showcase-bg .bg-ivy{background:radial-gradient(110% 120% at 85% 10%,#b3242f 0%,#7d1420 48%,#420a12 100%)}
+.showcase-bg .bg-selene{background:radial-gradient(110% 120% at 85% 10%,#9B496C 0%,#8e1e46 48%,#3d0a1e 100%)}
+.showcase-bg .bg-viola{background:radial-gradient(110% 120% at 85% 10%,#7a5aa8 0%,#4b2d73 48%,#241239 100%)}
+.showcase-bg .bg-solitaire{background:radial-gradient(110% 120% at 85% 10%,#45424e 0%,#23232a 48%,#0b0b0e 100%)}
+.bag-showcase[data-theme="merlot"] .bg-merlot,.bag-showcase[data-theme="onyx"] .bg-onyx,
+.bag-showcase[data-theme="ivy"] .bg-ivy,.bag-showcase[data-theme="selene"] .bg-selene,
+.bag-showcase[data-theme="viola"] .bg-viola,.bag-showcase[data-theme="solitaire"] .bg-solitaire{opacity:1}
+.showcase-inner{max-width:1440px;margin:0 auto;padding:64px 20px 56px;box-sizing:border-box}
+@media(min-width:768px){.showcase-inner{padding:88px 48px 72px}}
+@media(min-width:1280px){.showcase-inner{padding-left:80px;padding-right:80px}}
+.showcase-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:28px}
+.showcase-eyebrow{font:600 12px 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#E4BE80;margin:0 0 8px}
+.showcase-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4.5vw,48px);line-height:1.12;margin:0;font-weight:500}
+.showcase-title em{font-style:italic;color:#F7E8ED}
+.showcase-hint{font:400 13px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(253,248,249,.75);margin:0}
+.showcase-stage{position:relative;touch-action:pan-y;cursor:grab}
+.showcase-stage:active{cursor:grabbing}
+.bag-slide{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(56px) scale(.97);transition:opacity .65s ease,transform .65s cubic-bezier(.16,1,.3,1),visibility 0s .65s;pointer-events:none}
+.showcase-track{display:grid}
+.bag-slide.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .65s ease,transform .65s cubic-bezier(.16,1,.3,1);pointer-events:auto;position:relative;z-index:2}
+.bag-showcase[data-dir="prev"] .bag-slide:not(.is-active){transform:translateX(-56px) scale(.97)}
+@media(min-width:900px){.bag-slide{grid-template-columns:5fr 7fr;gap:48px}}
+.bag-slide-copy{order:2}
+.bag-slide-media{order:1;position:relative}
+@media(min-width:900px){.bag-slide-copy{order:1}.bag-slide-media{order:2}}
+.bag-slide-edit{font:600 12px 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#E4BE80;margin:0 0 10px}
+.bag-slide-name{font-family:'Playfair Display',serif;font-size:clamp(44px,7vw,76px);line-height:1.02;margin:0 0 12px;font-weight:500}
+.bag-slide-tag{font:300 18px/1.6 'DM Sans',sans-serif;color:rgba(253,248,249,.88);margin:0 0 22px;max-width:34ch}
+.bag-slide-cta{display:inline-flex;align-items:center;gap:10px;background:#FDF8F9;color:#7A3454;font:600 13px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:15px 26px;border-radius:6px;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .3s}
+.bag-slide-cta:hover{background:#F7E8ED;transform:translateY(-3px)}
+.bag-slide-cta .price{color:#9B496C;letter-spacing:.04em}
+/* Same ratio for every bag, like Merlot: 3:2 on desktop and mobile. */
+.bag-slide-media a{display:block;position:relative;border-radius:18px;overflow:hidden;background:#F7E8ED;box-shadow:0 30px 60px rgba(0,0,0,.35);width:100%;aspect-ratio:3/2;margin:0 auto}
+@media(min-width:900px){.bag-slide-media a{width:min(100%,780px)}}
+.bag-slide-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none}
+.bag-slide.is-active .bag-slide-media{animation:showcaseBagIn .8s cubic-bezier(.16,1,.3,1) both}
+.bag-slide.is-active .bag-slide-copy>*{animation:showcaseCopyIn .7s cubic-bezier(.16,1,.3,1) both}
+.bag-slide.is-active .bag-slide-copy>*:nth-child(2){animation-delay:.08s}
+.bag-slide.is-active .bag-slide-copy>*:nth-child(3){animation-delay:.16s}
+.bag-slide.is-active .bag-slide-copy>*:nth-child(4){animation-delay:.24s}
+@keyframes showcaseBagIn{from{opacity:0;transform:translateX(64px) scale(.94) rotate(1.5deg)}to{opacity:1;transform:none}}
+.bag-showcase[data-dir="prev"] .bag-slide.is-active .bag-slide-media{animation-name:showcaseBagInPrev}
+@keyframes showcaseBagInPrev{from{opacity:0;transform:translateX(-64px) scale(.94) rotate(-1.5deg)}to{opacity:1;transform:none}}
+@keyframes showcaseCopyIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+/* floating pearl / crystal dots (kept from the approved lively set) */
+.showcase-dots{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.showcase-dots span{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff,#F7E8ED 55%,#d9b8c6);box-shadow:0 4px 10px rgba(0,0,0,.28);opacity:.85;animation:showcaseDrift 7s ease-in-out infinite}
+.showcase-dots span:nth-child(odd){background:radial-gradient(circle at 32% 30%,#fff,rgba(247,232,237,.55) 60%,rgba(228,190,128,.65))}
+@keyframes showcaseDrift{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-18px) translateX(8px)}}
+.showcase-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:30px;position:relative;z-index:3}
+.showcase-arrows{display:flex;gap:10px}
+.showcase-arrow{width:48px;height:48px;border-radius:50%;border:1px solid rgba(253,248,249,.45);background:rgba(253,248,249,.08);color:#FDF8F9;font-size:20px;line-height:1;cursor:pointer;transition:background-color .3s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.showcase-arrow:hover{background:rgba(253,248,249,.22);transform:scale(1.08)}
+.showcase-arrow:focus-visible,.showcase-dot:focus-visible,.bag-slide-cta:focus-visible{outline:2px solid #E4BE80;outline-offset:3px}
+.showcase-dots-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.showcase-dot{width:11px;height:11px;border-radius:999px;border:0;padding:0;background:rgba(253,248,249,.35);cursor:pointer;transition:width .4s cubic-bezier(.16,1,.3,1),background-color .3s}
+.showcase-dot[aria-current="true"]{width:34px;background:#E4BE80}
+.showcase-counter{font:600 13px 'DM Sans',sans-serif;letter-spacing:.2em;color:rgba(253,248,249,.8);min-width:64px;text-align:right}
+.showcase-progress{height:3px;background:rgba(253,248,249,.18);border-radius:3px;margin-top:18px;overflow:hidden}
+.showcase-progress span{display:block;height:100%;width:0;background:#E4BE80;border-radius:3px}
+@media (prefers-reduced-motion:reduce){
+ .bag-slide,.showcase-bg span,.showcase-dot{transition:none}
+ .bag-slide.is-active .bag-slide-media,.bag-slide.is-active .bag-slide-copy>*,.showcase-dots span{animation:none}
+}
