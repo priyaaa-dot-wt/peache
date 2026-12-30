@@ -134,3 +134,11 @@ main article h2::after,main .luxury-card h2::after{content:none!important;displa
 
 /* centred headings: centre the gold underline, no hanging dash at left */
 .text-center h2::after,h2.text-center::after,[style*="text-align:center"] h2::after,[style*="text-align: center"] h2::after{left:50%!important;margin-left:-36px;transform-origin:center}
+
+/* Heading underline fix 2026-12-30: in-flow, never overlaps following text.
+   Plain small headings (FAQ questions, policy subheads) get no gold line. */
+main h2::after{position:static;display:block;margin-top:10px;left:auto;bottom:auto}
+main h2:not([class]):not([style])::after{content:none!important;display:none!important}
+.text-center h2,h2.text-center{display:block}
+.text-center h2::after,h2.text-center::after,[style*="text-align:center"] h2::after,[style*="text-align: center"] h2::after{margin:10px auto 0!important;left:auto!important}
+main article h2::after,main .luxury-card h2::after{content:none!important;display:none!important}
