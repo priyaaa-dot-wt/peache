@@ -1,16 +1,17 @@
 // Shared server-side catalogue + validation for Razorpay checkout.
 // Prices are validated here so the client can never tamper with amounts.
 const CATALOG = {
-  "merlot":       { name: "Merlot",           price: 4999, lining: 299 },
-  "onyx":         { name: "Onyx",             price: 4499, lining: 299 },
-  "ivy":          { name: "Ivy",              price: 4999, lining: 299 },
-  "selene":       { name: "Selene",           price: 4599, lining: 299 },
-  "viola":        { name: "Viola",            price: 4299, lining: 299 },
-  "solitaire":    { name: "Solitaire",        price: 7999, lining: 299 },
-  "crystal-cube": { name: "The Crystal Cube", price: 1499, lining: 300 },
-  "pearl-curve":  { name: "The Pearl Curve",  price: 1699, lining: 300 }
+  "merlot":       { name: "Merlot",           price: 8999, lining: 299 },
+  "onyx":         { name: "Onyx",             price: 5999, lining: 299 },
+  "ivy":          { name: "Ivy",              price: 6999, lining: 299 },
+  "selene":       { name: "Selene",           price: 6599, lining: 299 },
+  "viola":        { name: "Viola",            price: 5999, lining: 299 },
+  "solitaire":    { name: "Solitaire",        price: 9999, lining: 299 },
+  "crystal-cube": { name: "The Crystal Cube", price: 2499, lining: 249 },
+  "pearl-curve":  { name: "The Pearl Curve",  price: 2999, lining: 249 }
 };
 const COLOURS = ["Amber", "Pink", "Yellow"];
+const SHIPPING_RUPEES = 199; // flat shipping on all orders, across India
 
 // finish strings come from the product pages, e.g.
 // "Without fabric", "With fabric (inner lining)", "With fabric (satin pouch inside)"
@@ -18,7 +19,7 @@ function hasLining(finish) {
   return /^with fabric/i.test(String(finish || "").trim());
 }
 
-// Returns { items: [normalised], totalRupees } or throws Error with .status
+// Returns { items, subtotalRupees, shippingRupees, totalRupees } (total includes flat shipping) or throws Error with .status
 function validateItems(raw) {
   if (!Array.isArray(raw) || !raw.length) throw err("Your bag is empty.", 400);
   if (raw.length > 20) throw err("Too many items.", 400);
@@ -43,7 +44,7 @@ function validateItems(raw) {
       options: [variant, finish].filter(Boolean).join(" · ")
     };
   });
-  return { items: items, totalRupees: total };
+  return { items: items, subtotalRupees: total, shippingRupees: SHIPPING_RUPEES, totalRupees: total + SHIPPING_RUPEES };
 }
 
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); }

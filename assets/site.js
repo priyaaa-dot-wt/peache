@@ -4,14 +4,14 @@ var inr=function(n){return'₹'+n.toLocaleString('en-IN')};
 var ld=function(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 var cart=ld('peache_cart',[]);
 var byId=function(id){return P.products.filter(function(p){return p.id===id})[0]};
-var total=function(){return cart.reduce(function(s,i){return s+i.price*i.qty},0)};
+var SHIP=199;var subtotal=function(){return cart.reduce(function(s,i){return s+i.price*i.qty},0)};var total=function(){return cart.length?subtotal()+SHIP:0};
 var wa=function(t){return'https://wa.me/'+P.wa+'?text='+encodeURIComponent(t)};
 function save(){sv('peache_cart',cart);draw()}
 function add(it){var k=[it.id,it.variant,it.finish,it.mono,it.note].join('|'),f=cart.filter(function(c){return c.key===k})[0];
  if(f)f.qty+=it.qty;else{it.key=k;cart.push(it)}save();open('dr')}
 function draw(){var n=cart.reduce(function(s,i){return s+i.qty},0),b=$('.badge');b.textContent=n;b.style.display=n?'grid':'none';
  var box=$('#dr-items');if(!box)return;
- box.innerHTML=cart.length?cart.map(function(i,x){var p=byId(i.id);return'<div class="li"><img src="'+(i.img||p.img)+'" alt=""><div><h4>'+p.name+'</h4><div class="muted">'+[i.variant,i.finish,i.mono?'Initials: '+i.mono:'',i.note].filter(Boolean).join(' · ')+'</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="qty"><button data-q="'+x+'" data-d="-1" aria-label="Less">−</button><b>'+i.qty+'</b><button data-q="'+x+'" data-d="1" aria-label="More">+</button></span><b>'+inr(i.price*i.qty)+'</b></div><button class="x" style="font-size:13px;text-decoration:underline" data-rm="'+x+'">Remove</button></div></div>'}).join(''):'<p style="padding:32px 0">Your bag is empty. <a class="lnk" href="shop.html">Shop all bags</a></p>';
+ box.innerHTML=cart.length?cart.map(function(i,x){var p=byId(i.id);return'<div class="li"><img src="'+(i.img||p.img)+'" alt=""><div><h4>'+p.name+'</h4><div class="muted">'+[i.variant,i.finish,i.mono?'Gift note: '+i.mono:'',i.note].filter(Boolean).join(' · ')+'</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="qty"><button data-q="'+x+'" data-d="-1" aria-label="Less">−</button><b>'+i.qty+'</b><button data-q="'+x+'" data-d="1" aria-label="More">+</button></span><b>'+inr(i.price*i.qty)+'</b></div><button class="x" style="font-size:13px;text-decoration:underline" data-rm="'+x+'">Remove</button></div></div>'}).join(''):'<p style="padding:32px 0">Your bag is empty. <a class="lnk" href="shop.html">Shop all bags</a></p>';
  $('#dr-total').textContent=inr(total());$('#dr-go').style.display=cart.length?'':'none'}
 function open(w){$('#'+w).classList.add('on');if(w==='dr')$('#ov').classList.add('on');if(w==='sr')setTimeout(function(){$('#sq').focus()},50)}
 function closeAll(){$$('.dr,.sr,.ov').forEach(function(e){e.classList.remove('on')})}
@@ -50,7 +50,7 @@ var pf=$('#pform');if(pf){var p=byId(pf.dataset.id),qv=1,mono=$('#mono'),mi=$('#
 /* checkout: pay now (Razorpay) or request order (custom / bulk) */
 var rf=$('#rform');if(rf){var sm=$('#rsum'),payBtn=$('#paybtn'),reqBtn=$('#reqbtn'),payMsg=$('#paymsg');
  if(!cart.length){sm.innerHTML='<p>Your bag is empty. <a class="lnk" href="shop.html">Shop all bags</a></p>';if(payBtn)payBtn.disabled=true;if(reqBtn)reqBtn.disabled=true}
- else{sm.innerHTML=cart.map(function(i){return'<div class="row"><span>'+byId(i.id).name+' × '+i.qty+'<br><span class="muted">'+[i.variant,i.finish,i.mono?'Initials: '+i.mono:'',i.note].filter(Boolean).join(' · ')+'</span></span><b>'+inr(i.price*i.qty)+'</b></div>'}).join('')+'<div class="row t"><span>Total</span><span>'+inr(total())+'</span></div>';
+ else{sm.innerHTML=cart.map(function(i){return'<div class="row"><span>'+byId(i.id).name+' × '+i.qty+'<br><span class="muted">'+[i.variant,i.finish,i.mono?'Gift note: '+i.mono:'',i.note].filter(Boolean).join(' · ')+'</span></span><b>'+inr(i.price*i.qty)+'</b></div>'}).join('')+'<div class="row"><span>Subtotal</span><span>'+inr(subtotal())+'</span></div><div class="row"><span>Shipping (flat, across India)</span><span>'+inr(SHIP)+'</span></div><div class="row t"><span>Total</span><span>'+inr(total())+'</span></div>';
   if(payBtn)payBtn.textContent='Pay now · '+inr(total())}
  function formData(){var d={};new FormData(rf).forEach(function(v,k){d[k]=String(v).trim()});return d}
  function valid(){if(!cart.length)return false;if(!rf.reportValidity())return false;return true}
@@ -85,8 +85,8 @@ var rf=$('#rform');if(rf){var sm=$('#rsum'),payBtn=$('#paybtn'),reqBtn=$('#reqbt
   setBusy(true);payMsg.textContent='Sending your request…';
   var ref='PCH-'+Date.now().toString(36).toUpperCase().slice(-6);
   var o={ref:ref,name:d.name,phone:d.phone,email:d.email||null,address:d.address,event_date:d.event||null,
-   note:[d.notes,'Custom / bulk request via website'].filter(Boolean).join('\n'),
-   items:cart.map(function(i){return{name:byId(i.id).name,qty:i.qty,price:i.price,options:[i.variant,i.finish,i.mono?'Initials: '+i.mono:'',i.note].filter(Boolean).join(' · ')}}),
+   note:[d.notes,'Custom / Wedding Favour bulk request via website'].filter(Boolean).join('\n'),
+   items:cart.map(function(i){return{name:byId(i.id).name,qty:i.qty,price:i.price,options:[i.variant,i.finish,i.mono?'Gift note: '+i.mono:'',i.note].filter(Boolean).join(' · ')}}),
    total:total()};
   try{
    var r=await fetch(P.url+'/rest/v1/orders',{method:'POST',headers:{apikey:P.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(o)});
@@ -95,21 +95,32 @@ var rf=$('#rform');if(rf){var sm=$('#rsum'),payBtn=$('#paybtn'),reqBtn=$('#reqbt
   var local={ref:ref,date:new Date().toISOString(),items:cart,total:total(),name:d.name,phone:d.phone,address:d.address,event:d.event,notes:d.notes};
   var all=ld('peache_orders',[]);all.push(local);sv('peache_orders',all);cart=[];sv('peache_cart',cart);
   location.href='order-received.html?ref='+ref}}
-function msg(o){return'Hi PEACHE, I would like to request an order.\nReference: '+o.ref+'\n\n'+o.items.map(function(i){return'• '+byId(i.id).name+' × '+i.qty+' ('+inr(i.price*i.qty)+')'+[i.variant,i.finish,i.mono?'initials '+i.mono:'',i.note].filter(Boolean).map(function(x){return'\n   '+x}).join('')}).join('\n')+'\n\nTotal: '+inr(o.total)+'\nName: '+o.name+'\nPhone: '+o.phone+'\nAddress: '+o.address+(o.event?'\nEvent date: '+o.event:'')+(o.notes?'\nNotes: '+o.notes:'')}
+function msg(o){return'Hi PEACHE, I would like to request an order.\nReference: '+o.ref+'\n\n'+o.items.map(function(i){return'• '+byId(i.id).name+' × '+i.qty+' ('+inr(i.price*i.qty)+')'+[i.variant,i.finish,i.mono?'gift note '+i.mono:'',i.note].filter(Boolean).map(function(x){return'\n   '+x}).join('')}).join('\n')+'\n\nSubtotal: '+inr(o.total-SHIP)+'\nShipping: '+inr(SHIP)+'\nTotal: '+inr(o.total)+'\nName: '+o.name+'\nPhone: '+o.phone+'\nAddress: '+o.address+(o.event?'\nEvent date: '+o.event:'')+(o.notes?'\nNotes: '+o.notes:'')}
 var rc=$('#rcv');if(rc){var ref=new URLSearchParams(location.search).get('ref'),o=ld('peache_orders',[]).filter(function(x){return x.ref===ref})[0];
- if(o){$('#rref').textContent=o.ref;$('#rwa').href=wa(msg(o))}else rc.innerHTML='<p>We could not find this request on this device. <a class="lnk" href="shop.html">Shop all bags</a></p>'}
-var tf=$('#tform');if(tf)tf.onsubmit=function(e){e.preventDefault();var r=$('#tref').value.trim().toUpperCase(),o=ld('peache_orders',[]).filter(function(x){return x.ref===r})[0],out=$('#tout');
- out.innerHTML=o?'<div class="box"><h3>Request '+o.ref+'</h3><p class="muted">Sent '+new Date(o.date).toLocaleDateString('en-IN')+'</p>'+o.items.map(function(i){return'<div class="row"><span>'+byId(i.id).name+' × '+i.qty+'</span><b>'+inr(i.price*i.qty)+'</b></div>'}).join('')+'<div class="row t"><span>Total</span><span>'+inr(o.total)+'</span></div><p>We update you on WhatsApp at each step. <a class="lnk" href="'+wa('Hi PEACHE, what is the status of my order '+o.ref+'?')+'">Ask on WhatsApp</a></p></div>':'<div class="note">We could not find that reference on this device. <a class="lnk" href="'+wa('Hi PEACHE, I would like an update on my order. Reference: '+r)+'">Ask us on WhatsApp</a> and we will check for you.</div>'};
+ if(o){$('#rref').textContent=o.ref;$('#rwa').href=wa(msg(o))}else if(ref){$('#rref').textContent=ref;$('#rwa').href=wa('Hi PEACHE, I just sent an order request. Reference: '+ref)}else rc.innerHTML='<p>We could not find this request on this device. <a class="lnk" href="shop.html">Shop all bags</a></p>'}
+var tf=$('#tform');if(tf)tf.onsubmit=async function(e){e.preventDefault();var r=$('#tref').value.trim().toUpperCase(),ph=($('#tphone')?$('#tphone').value:'').trim(),out=$('#tout');
+ var LAB={under_review:'Under review',confirmed:'Confirmed – payment pending',paid:'Payment received',ready:'Ready to dispatch',dispatched:'Dispatched',delivered:'Delivered',cancelled:'Cancelled'};
+ var esc2=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ out.innerHTML='<p class="muted">Looking…</p>';
+ try{var x=await fetch(P.url+'/rest/v1/rpc/track_order',{method:'POST',headers:{apikey:P.key,'Content-Type':'application/json'},body:JSON.stringify({p_ref:r,p_phone:ph})}),j=await x.json();
+  if(x.ok&&j&&j.length){var o=j[0];
+   out.innerHTML='<div class="box"><h3>Order '+esc2(o.ref)+'</h3><p class="muted">'+esc2(LAB[o.status]||o.status||'Order placed')+'</p>'+(o.items||[]).map(function(i){return'<div class="row"><span>'+esc2(i.name)+(i.qty?' × '+esc2(i.qty):'')+(i.options?'<br><small>'+esc2(i.options)+'</small>':'')+'</span>'+(i.price?'<b>'+inr(i.price*(i.qty||1))+'</b>':'')+'</div>'}).join('')+(o.total?'<div class="row t"><span>Total</span><span>'+inr(o.total)+'</span></div>':'')+'<p>We update you on WhatsApp at each step. <a class="lnk" href="'+wa('Hi PEACHE, what is the status of my order '+o.ref+'?')+'">Ask on WhatsApp</a></p></div>';return}
+ }catch(err){}
+ var digits=function(s){return String(s||'').replace(/\D/g,'').slice(-10)};
+ var o2=ld('peache_orders',[]).filter(function(x){return x.ref===r&&digits(x.phone)===digits(ph)})[0];
+ out.innerHTML=o2?'<div class="box"><h3>Request '+o2.ref+'</h3><p class="muted">Sent '+new Date(o2.date).toLocaleDateString('en-IN')+'</p>'+o2.items.map(function(i){return'<div class="row"><span>'+byId(i.id).name+' × '+i.qty+'</span><b>'+inr(i.price*i.qty)+'</b></div>'}).join('')+'<div class="row t"><span>Total</span><span>'+inr(o2.total)+'</span></div><p>We update you on WhatsApp at each step. <a class="lnk" href="'+wa('Hi PEACHE, what is the status of my order '+o2.ref+'?')+'">Ask on WhatsApp</a></p></div>':'<div class="note">We could not find that order. Please check your reference (PCH-…) and WhatsApp/phone number, or <a class="lnk" href="'+wa('Hi PEACHE, I would like an update on my order. Reference: '+r)+'">ask us on WhatsApp</a> with your reference and name.</div>'};
 /* wedding favour form */
-var ff=$('#fform');if(ff)ff.onsubmit=function(e){e.preventDefault();var d={};new FormData(ff).forEach(function(v,k){d[k]=v});
- location.href=wa('Hi PEACHE, I would like wedding favours.\nName: '+d.name+'\nPhone: '+d.phone+'\nPieces: '+d.qty+'\nEvent date: '+(d.event||'-')+'\nDetails: '+(d.notes||'-'))};
+var ff=$('#fform');if(ff)ff.onsubmit=async function(e){e.preventDefault();var d={};new FormData(ff).forEach(function(v,k){d[k]=String(v).trim()});
+ var ref='PCH-'+Date.now().toString(36).toUpperCase().slice(-6);
+ try{await fetch(P.url+'/rest/v1/orders',{method:'POST',headers:{apikey:P.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({ref:ref,name:d.name,phone:d.phone,event_date:d.event||null,note:[d.notes,'Wedding Favour bulk request via website'].filter(Boolean).join('\n'),items:[{name:'Wedding favours',qty:+d.qty||null}],total:0})})}catch(err){}
+ location.href=wa('Hi PEACHE, I would like wedding favours.\nReference: '+ref+'\nName: '+d.name+'\nPhone: '+d.phone+'\nPieces: '+d.qty+'\nEvent date: '+(d.event||'-')+'\nDetails: '+(d.notes||'-'))};
 
 /* checkout copy (pay online / request custom) */
 (function(){var dr=$('#dr-go');if(dr)dr.textContent='Checkout';
- $$('.dr footer .muted').forEach(function(p){p.textContent='Pay securely online, or request a custom / bulk order. Delivery in India: 7–20 days.'});
+ $$('.dr footer .muted').forEach(function(p){p.textContent='Pay securely online, or request a custom order (all bags) or a Wedding Favour bulk order. Delivery 7–20 days.'});
  $$('.note,.info div').forEach(function(el){
   if(/You do not pay until you get our payment link/.test(el.textContent))
-   el.innerHTML='<b>Made to order.</b> Pay securely online at checkout, or request a custom design/colour and we reply on WhatsApp.';
+   el.innerHTML='<b>Handcrafted in small batches.</b> Pay securely online at checkout, or request a custom design/colour (available for all bags) and we reply on WhatsApp.';
   if(/₹0 now/.test(el.textContent))el.innerHTML='<b>Secure payment</b>UPI, cards & netbanking';
   if(/Pay after we confirm/.test(el.textContent)&&el.children.length<2)el.textContent='Secure online payment';});
  var pf2=$('#pform');
