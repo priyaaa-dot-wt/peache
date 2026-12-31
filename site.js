@@ -1,3 +1,4 @@
+(function(){var done=function(){document.documentElement.classList.add('icons-ready')};try{if(document.fonts&&document.fonts.load){document.fonts.load('24px "Material Symbols Outlined"').then(done);document.fonts.ready.then(done)}else done()}catch(e){done()}setTimeout(done,3500)})();
 (function(){var d=document,q=new URLSearchParams(location.search),c=q.get('c')||'all',s=(q.get('s')||'').toLowerCase(),page=d.body.dataset.page;
 function $(x){return d.querySelector(x)}
 d.querySelectorAll('#site-nav a').forEach(function(a){if(page==='shop'&&!s&&a.dataset.key===c){a.classList.remove('border-transparent','text-[#f8e9ee]');a.classList.add('border-[#e4be80]','text-[#e4be80]')}});
