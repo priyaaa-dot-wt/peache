@@ -143,3 +143,13 @@ main h2:not([class]):not([style])::after{content:none!important;display:none!imp
 .text-center h2::after,h2.text-center::after,[style*="text-align:center"] h2::after,[style*="text-align: center"] h2::after{margin:10px auto 0!important;left:auto!important}
 main article h2::after,main .luxury-card h2::after{content:none!important;display:none!important}
 
+
+/* Icon-font no-flash 2026-12-31: glyph names (search/person/shopping_bag)
+   must never render as text while Material Symbols loads. Header/footer
+   icons are inline SVG; remaining glyphs stay hidden in a fixed 1em box
+   until site.js adds html.icons-ready (document.fonts), with a CSS
+   fallback so icons still appear if JS/font loading stalls. */
+.material-symbols-outlined{opacity:0!important;width:1em;height:1em;overflow:hidden;line-height:1;vertical-align:-.14em;flex:none;animation:peacheIconFallback .01s linear 3.5s forwards}
+html.icons-ready .material-symbols-outlined{opacity:1!important;animation:none;transition:opacity .15s ease}
+@keyframes peacheIconFallback{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html.icons-ready .material-symbols-outlined{transition:none}}
